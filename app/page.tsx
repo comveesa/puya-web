@@ -1,6 +1,6 @@
 import Image from "next/image";
+import dynamic from "next/dynamic";
 import { BUSINESS, BUSINESS_ADDRESS_FULL, FAQ_ITEMS } from "@/lib/business";
-import { BookingPlanner } from "@/components/BookingPlanner";
 import { BookingCta, BookLineButton } from "@/components/BookingCta";
 import { SectionHeading } from "@/components/SectionHeading";
 import { SiteHeader } from "@/components/SiteHeader";
@@ -14,6 +14,11 @@ const HOME_BADGES = [
   `รับ ${BUSINESS.capacity} คน/หลัง`,
   `สระ ${BUSINESS.poolSize} + สไลเดอร์`,
 ];
+
+/** BookingPlanner แยก chunk จาก main bundle — ssr คงเดิม (HTML prerender ครบ, no-JS safe) */
+const BookingPlanner = dynamic(() =>
+  import("@/components/BookingPlanner").then((m) => m.BookingPlanner),
+);
 
 const VILLA_STATS = [
   { n: "2", label: "หลังพูลวิลล่าส่วนตัว" },

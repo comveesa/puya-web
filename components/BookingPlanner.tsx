@@ -27,6 +27,13 @@ export function BookingPlanner() {
   const [lastMessage, setLastMessage] = useState("");
   const copiedTimer = useRef<number | null>(null);
 
+  /* เช็คอินย้อนหลังไม่ได้ — min = วันนี้ (คำนวณตอน hydrate ในเครื่องผู้ใช้, ไม่ fix วันตอน build) */
+  const minCheckIn = useMemo(() => {
+    const d = new Date();
+    const pad = (n: number) => String(n).padStart(2, "0");
+    return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+  }, []);
+
   const estimate = useMemo(
     () => calcEstimate(checkIn, checkOut, choice),
     [checkIn, checkOut, choice],
@@ -86,7 +93,7 @@ export function BookingPlanner() {
                   type="button"
                   onClick={() => setChoice(c)}
                   aria-pressed={choice === c}
-                  className={`rounded-full border px-4 py-2 text-sm font-medium transition ${
+                  className={`min-h-[44px] rounded-full border px-4 py-2 text-sm font-medium transition ${
                     choice === c
                       ? "border-charcoal bg-charcoal text-white"
                       : "border-beige text-stone-600 hover:border-charcoal/40"
@@ -110,6 +117,7 @@ export function BookingPlanner() {
                 <input
                   type="date"
                   value={checkIn}
+                  min={minCheckIn}
                   onChange={(e) => setCheckIn(e.target.value)}
                   className="mt-0.5 w-full bg-transparent outline-none"
                   aria-label="วันเช็คอิน"
@@ -140,7 +148,7 @@ export function BookingPlanner() {
                 type="button"
                 onClick={() => setGuests((g) => Math.max(1, g - 1))}
                 aria-label="ลดจำนวนผู้เข้าพัก"
-                className="flex h-9 w-9 items-center justify-center rounded-full text-lg text-stone-600 transition hover:bg-sand"
+                className="flex h-11 w-11 items-center justify-center rounded-full text-lg text-stone-600 transition hover:bg-sand"
               >
                 −
               </button>
@@ -151,7 +159,7 @@ export function BookingPlanner() {
                 type="button"
                 onClick={() => setGuests((g) => Math.min(24, g + 1))}
                 aria-label="เพิ่มจำนวนผู้เข้าพัก"
-                className="flex h-9 w-9 items-center justify-center rounded-full text-lg text-stone-600 transition hover:bg-sand"
+                className="flex h-11 w-11 items-center justify-center rounded-full text-lg text-stone-600 transition hover:bg-sand"
               >
                 +
               </button>

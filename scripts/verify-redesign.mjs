@@ -91,6 +91,15 @@ const TASKS = {
       assert.doesNotMatch(css, /--font-prompt/, "no stale --font-prompt reference");
     });
   },
+  /* ---- Task 6: BookingPlanner lazy-loaded, 44px touch targets, min check-in = today ---- */
+  planner: () => {
+    const p = read("app/page.tsx");
+    assert.match(p, /dynamic\(\s*\(\)\s*=>\s*import\(["'`]@\/components\/BookingPlanner["'`]\)/, "BookingPlanner dynamic import");
+    const bp = read("components/BookingPlanner.tsx");
+    assert.match(bp, /h-11 w-11/, "stepper buttons 44px");
+    assert.match(bp, /min-h-\[44px\]/, "villa choice pills ≥44px tall");
+    assert.match(bp, /minCheckIn|minCheckInDate|min=\{/, "check-in input has min date");
+  },
 };
 
 const task = process.argv[2] ?? "all";
