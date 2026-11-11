@@ -9,6 +9,7 @@
   - ✅ **D1 ตัดสินแล้ว:** ฟอนต์ไทย = **Noto Sans Thai (Variant B)** — เจ้าของเลือกเองเมื่อ 2026-11-11
   - ✅ **D2 ตัดสินแล้ว:** ปุ่ม CTA หลัก = **Deep Teal + ไอคอน LINE** · ✅ **D3:** ปรับ hero ตามแบบที่เสนอ · ✅ **D4:** เช็คอิน **14:00** / เช็คเอาท์ **11:00** (ข้อมูลจริงจากเจ้าของ)
   - 🚀 **เจ้าของอนุมัติเริ่ม implement แล้ว** — ทำตาม IMPLEMENTATION_ROADMAP.md Phase 1→4 บน branch เดิม, push เฉพาะเมื่อเจ้าของสั่ง
+  - ✅ **Phase 1 (Foundations) เสร็จ 2026-11-11:** favicon ชุดใหม่ (icon.svg/apple-icon/manifest/theme-color) · robots/sitemap อ่าน NEXT_PUBLIC_SITE_URL · AVIF · tokens สีใหม่ใน @theme · ฟอนต์ไทย Noto Sans Thai (D1) · BookingPlanner lazy-load + stepper 44px + เช็คอินย้อนหลังไม่ได้ — QA gate ผ่านทั้งหมด (build, First Load 118 kB, Lighthouse Perf 95/A11y 100/BP 100/SEO 100) — ขั้นถัดไป: Phase 2 (components ผิวใหม่) รอเจ้าของสั่งเริ่ม
 - **เว็บออนไลน์:** https://puya-web-three.vercel.app
 - **เสร็จแล้ว:** Planning ✅ · Design ✅ (รีดีไซน์ Minimal Luxury) · Development ✅ · Testing ✅ · Deploy ✅
 - **ขั้นถัดไป:** Phase 6 Growth — Google Search Console + Bing, custom domain, ข้อมูลเช็คอิน/มัดจำ, รีวิว Maps เพิ่ม
