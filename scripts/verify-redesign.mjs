@@ -59,6 +59,13 @@ const TASKS = {
       assert.doesNotMatch(s, /=\s*["'`]https:\/\/puya-web-three\.vercel\.app["'`]\s*;/, "no hardcoded const SITE");
     });
   },
+  /* ---- Task 3: next/image serves AVIF (smaller than webp at same quality) ---- */
+  avif: () => {
+    test("next.config.mjs formats = [image/avif, image/webp]", () => {
+      const cfg = read("next.config.mjs");
+      assert.match(cfg, /formats:\s*\[\s*["'`]image\/avif["'`]\s*,\s*["'`]image\/webp["'`]\s*\]/, "avif first, webp fallback");
+    });
+  },
 };
 
 const task = process.argv[2] ?? "all";
