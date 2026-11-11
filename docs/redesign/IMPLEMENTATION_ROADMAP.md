@@ -9,9 +9,9 @@
 | # | การตัดสิน | ตัวเลือก | เสนอแนะ |
 |---|---|---|---|
 | D1 | ฟอนต์ไทย | Prompt (A) / Noto Sans Thai (B) | **✅ ตัดสินแล้ว 2026-11-11: Noto Sans Thai (B)** — ดู FONT_COMPARISON.md |
-| D2 | สีปุ่ม CTA หลัก | Deep Teal / LINE Green เดิม | Deep Teal + ไอคอน LINE (LINE Green คงที่ BookingPlanner/StickyBar) |
-| D3 | Hero | ปรับ overlay+typography ใหม่ / คงเดิมทุกบรรทัด | ปรับ (คงรูปจริงเดิม + H1 เดิม) |
-| D4 | ข้อมูลเช็คอิน/เอาท์ | ให้เจ้าของระบุเพื่อเติม FAQ + JSON-LD | ขอข้อมูลจริง ห้ามเดา |
+| D2 | สีปุ่ม CTA หลัก | Deep Teal / LINE Green เดิม | **✅ ตัดสินแล้ว 2026-11-11: Deep Teal + ไอคอน LINE** (LINE Green คงที่ BookingPlanner/StickyBar) |
+| D3 | Hero | ปรับ overlay+typography ใหม่ / คงเดิมทุกบรรทัด | **✅ ตัดสินแล้ว 2026-11-11: ปรับตามแบบที่เสนอ** (คงรูปจริงเดิม + H1 เดิม) |
+| D4 | ข้อมูลเช็คอิน/เอาท์ | ให้เจ้าของระบุเพื่อเติม FAQ + JSON-LD | **✅ ได้ข้อมูลจริง 2026-11-11: เช็คอิน 14:00 · เช็คเอาท์ 11:00** |
 
 ## Phase 1 — Foundations (P0 จาก audit + tokens ใหม่)
 
