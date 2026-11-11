@@ -1,0 +1,29 @@
+import type { MetadataRoute } from "next";
+
+/** PWA manifest — ธีมสี Deep Teal (Modern Tropical, docs/redesign/DESIGN_SYSTEM.md) */
+export default function manifest(): MetadataRoute.Manifest {
+  return {
+    name: "Puya Beach Villa พูลวิลล่าเทพา ติดทะเล สงขลา",
+    short_name: "PUYA",
+    description:
+      "พูลวิลล่าเทพาติดทะเล สงขลา 2 หลังริมหาดส่วนตัว จองตรงเจ้าของ โทร 092-861-3745",
+    start_url: "/",
+    display: "standalone",
+    background_color: "#FDFBF7",
+    theme_color: "#0F4C4C",
+    icons: [
+      {
+        src: "/icon.svg",
+        sizes: "any",
+        type: "image/svg+xml",
+        purpose: "any",
+      },
+      {
+        src: "/apple-icon.png",
+        sizes: "180x180",
+        type: "image/png",
+        purpose: "any",
+      },
+    ],
+  };
+}

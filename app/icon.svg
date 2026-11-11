@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- PUYA Beach Villa — Deep Teal mark: sun + sea waves (Modern Tropical) -->
+  <rect width="512" height="512" rx="112" fill="#0F4C4C"/>
+  <circle cx="368" cy="150" r="54" fill="#C7A252"/>
+  <path d="M64 316c40-32 80-32 120 0s80 32 120 0 80-32 120 0" fill="none" stroke="#FDFBF7" stroke-width="28" stroke-linecap="round"/>
+  <path d="M64 392c40-32 80-32 120 0s80 32 120 0 80-32 120 0" fill="none" stroke="#F1E8D8" stroke-width="28" stroke-linecap="round" opacity="0.75"/>
+</svg>

@@ -1,0 +1,58 @@
+/**
+ * verify-redesign.mjs — RED→GREEN gate for the Modern Tropical implementation
+ * (docs/redesign/IMPLEMENTATION_ROADMAP.md)
+ *
+ * Usage: node scripts/verify-redesign.mjs <task>
+ *   tasks: icons | seo-env | avif | tokens | font | planner | hero | all
+ *
+ * Each task = a set of source/build invariants. Run before implementing (must
+ * FAIL) and after (must PASS). `npm run build` is the per-task suite gate.
+ */
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync, existsSync } from "node:fs";
+import { join } from "node:path";
+
+const ROOT = join(import.meta.dirname, "..");
+const read = (p) => readFileSync(join(ROOT, p), "utf8");
+
+const TASKS = {
+  /* ---- Task 1: favicon / apple-icon / manifest / theme-color ---- */
+  icons: () => {
+    test("app/icon.svg exists (teal brand mark)", () => {
+      const svg = read("app/icon.svg");
+      assert.match(svg, /#0F4C4C/i, "uses Deep Teal #0F4C4C");
+      assert.match(svg, /<svg/i);
+    });
+    test("app/apple-icon.png is a 180x180 PNG", () => {
+      assert.ok(existsSync(join(ROOT, "app", "apple-icon.png")), "apple-icon.png exists");
+      const buf = readFileSync(join(ROOT, "app", "apple-icon.png"));
+      // PNG signature + IHDR dimensions
+      assert.ok(buf.subarray(0, 8).equals(Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a])));
+      assert.equal(buf.readUInt32BE(16), 180, "width 180");
+      assert.equal(buf.readUInt32BE(20), 180, "height 180");
+    });
+    test("app/manifest.ts declares PWA manifest with teal theme", () => {
+      const m = read("app/manifest.ts");
+      assert.match(m, /MetadataRoute\.Manifest/);
+      assert.match(m, /#0F4C4C/i, "theme_color teal");
+      assert.match(m, /icon\.svg/);
+    });
+    test("layout.tsx sets themeColor via viewport export + manifest link", () => {
+      const l = read("app/layout.tsx");
+      assert.match(l, /export const viewport[\s\S]*themeColor/i, "viewport themeColor");
+      assert.match(l, /manifest:\s*["'`]\/manifest\.webmanifest["'`]/, "manifest reference");
+    });
+  },
+};
+
+const task = process.argv[2] ?? "all";
+if (task !== "all" && !TASKS[task]) {
+  console.error(`unknown task: ${task}`);
+  process.exit(2);
+}
+const selected = task === "all" ? Object.entries(TASKS) : [[task, TASKS[task]]];
+for (const [name, fn] of selected) {
+  console.log(`== task: ${name} ==`);
+  fn();
+}

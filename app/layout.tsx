@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Prompt, Playfair_Display } from "next/font/google";
 import "./globals.css";
 
@@ -40,6 +40,11 @@ const OG_IMAGE = {
   alt: "สระว่ายน้ำส่วนตัวและสไลเดอร์ของ Puya Beach Villa พูลวิลล่าเทพาติดทะเล สงขลา",
 };
 
+/** สีแถบเบราว์เซอร์/PWA — Deep Teal (Modern Tropical, docs/redesign/DESIGN_SYSTEM.md) */
+export const viewport: Viewport = {
+  themeColor: "#0F4C4C",
+};
+
 export async function generateMetadata({
   /* หน้าเว็บเดี่ยว (one-page) ใช้ base metadata ตัวเดียว — เผื่อต่อยอดหน้าอื่นในอนาคต */
 }: {
@@ -64,6 +69,7 @@ export async function generateMetadata({
     alternates: {
       canonical: "/",
     },
+    manifest: "/manifest.webmanifest",
     robots: {
       index: true,
       follow: true,
