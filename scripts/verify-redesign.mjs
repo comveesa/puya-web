@@ -66,6 +66,19 @@ const TASKS = {
       assert.match(cfg, /formats:\s*\[\s*["'`]image\/avif["'`]\s*,\s*["'`]image\/webp["'`]\s*\]/, "avif first, webp fallback");
     });
   },
+  /* ---- Task 4: Modern Tropical color tokens added to @theme (existing colors kept) ---- */
+  tokens: () => {
+    test("globals.css @theme has warm-white/deep-teal/soft-gold/line-green, existing colors kept", () => {
+      const css = read("app/globals.css");
+      assert.match(css, /--color-warm-white:\s*#FDFBF7/i);
+      assert.match(css, /--color-deep-teal:\s*#0F4C4C/i);
+      assert.match(css, /--color-soft-gold:\s*#C7A252/i);
+      assert.match(css, /--color-line-green:\s*#0A5C33/i);
+      // เก็บสีเดิมทั้งหมด
+      assert.match(css, /--color-sand:/, "existing sand kept");
+      assert.match(css, /--color-charcoal:\s*#26292E/i, "existing charcoal kept");
+    });
+  },
 };
 
 const task = process.argv[2] ?? "all";
