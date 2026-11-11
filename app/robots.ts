@@ -1,6 +1,8 @@
 import type { MetadataRoute } from "next";
 
-const SITE = "https://puya-web-three.vercel.app";
+/** โดเมนเดียวจบ — ตั้ง NEXT_PUBLIC_SITE_URL ใน Vercel เมื่อเปลี่ยน custom domain (เหมือน layout.tsx) */
+const SITE =
+  process.env.NEXT_PUBLIC_SITE_URL ?? "https://puya-web-three.vercel.app";
 
 export default function robots(): MetadataRoute.Robots {
   return {

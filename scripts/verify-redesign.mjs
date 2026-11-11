@@ -44,6 +44,21 @@ const TASKS = {
       assert.match(l, /manifest:\s*["'`]\/manifest\.webmanifest["'`]/, "manifest reference");
     });
   },
+  /* ---- Task 2: robots/sitemap read NEXT_PUBLIC_SITE_URL (single domain source) ---- */
+  "seo-env": () => {
+    test("robots.ts reads NEXT_PUBLIC_SITE_URL with fallback", () => {
+      const r = read("app/robots.ts");
+      assert.match(r, /process\.env\.NEXT_PUBLIC_SITE_URL/, "env-driven");
+      assert.match(r, /\?\?/, "has fallback");
+      assert.doesNotMatch(r, /=\s*["'`]https:\/\/puya-web-three\.vercel\.app["'`]\s*;/, "no hardcoded const SITE");
+    });
+    test("sitemap.ts reads NEXT_PUBLIC_SITE_URL with fallback", () => {
+      const s = read("app/sitemap.ts");
+      assert.match(s, /process\.env\.NEXT_PUBLIC_SITE_URL/, "env-driven");
+      assert.match(s, /\?\?/, "has fallback");
+      assert.doesNotMatch(s, /=\s*["'`]https:\/\/puya-web-three\.vercel\.app["'`]\s*;/, "no hardcoded const SITE");
+    });
+  },
 };
 
 const task = process.argv[2] ?? "all";
