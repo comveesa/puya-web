@@ -30,9 +30,9 @@ body {
   color: var(--color-ink);
 }
 
-/* ฟอนต์ display (Playfair) สำหรับตัวเลขราคา/สถิติ/วลีอังกฤษประดับ — ตัวอักษรไทย/สัญลักษณ์฿ ตกไปใช้ Prompt */
+/* ฟอนต์ display (Playfair) สำหรับตัวเลขราคา/สถิติ/วลีอังกฤษประดับ — ตัวอักษรไทย/สัญลักษณ์฿ ตกไปใช้ Noto Sans Thai */
 .font-display {
-  font-family: var(--font-display), var(--font-prompt), serif;
+  font-family: var(--font-display), var(--font-thai), serif;
 }
 
 /* Scroll reveal — class has-reveal ถูกใส่เมื่อ JS hydrate แล้วเท่านั้น

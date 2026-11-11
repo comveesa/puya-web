@@ -1,16 +1,17 @@
 import type { Metadata, Viewport } from "next";
-import { Prompt, Playfair_Display } from "next/font/google";
+import { Noto_Sans_Thai, Playfair_Display } from "next/font/google";
 import "./globals.css";
 
-const prompt = Prompt({
+/* ฟอนต์ไทยหลัก — Noto Sans Thai (ตัดสิน D1: Variant B, 2026-11-11 — FONT_COMPARISON.md) */
+const thai = Noto_Sans_Thai({
   subsets: ["thai", "latin"],
   weight: ["300", "400", "500", "600", "700"],
-  variable: "--font-prompt",
+  variable: "--font-thai",
 });
 
-/** ฟอนต์ตัวเลข/ภาษาอังกฤษประดับ (ตาม mockup B) — ข้อความไทยยังใช้ Prompt ทั้งหมด
+/** ฟอนต์ตัวเลข/ภาษาอังกฤษประดับ — ข้อความไทยใช้ Noto Sans Thai ทั้งหมด
  *  โหลดเฉพาะ 400 (จุดที่ใช้ bold ใช้ synthetic bold จาก 400 แทน) · preload: false
- *  เพราะใช้เฉพาะใต้ fold (ราคา/สถิติ/footer) — ไม่ให้แย่ง bandwidth ของ Prompt (H1/hero) ตอนโหลด */
+ *  เพราะใช้เฉพาะใต้ fold (ราคา/สถิติ/footer) — ไม่ให้แย่ง bandwidth ของฟอนต์ไทย (H1/hero) ตอนโหลด */
 const playfair = Playfair_Display({
   subsets: ["latin"],
   weight: ["400"],
@@ -100,7 +101,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="th">
-      <body className={`${prompt.variable} ${playfair.variable} ${prompt.className} antialiased`}>
+      <body className={`${thai.variable} ${playfair.variable} ${thai.className} antialiased`}>
         {children}
       </body>
     </html>

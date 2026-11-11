@@ -79,6 +79,18 @@ const TASKS = {
       assert.match(css, /--color-charcoal:\s*#26292E/i, "existing charcoal kept");
     });
   },
+  /* ---- Task 5: Thai font swapped to Noto Sans Thai (owner decision D1, variant B) ---- */
+  font: () => {
+    test("layout.tsx uses Noto Sans Thai (--font-thai), globals.css fallback updated, no Prompt left", () => {
+      const l = read("app/layout.tsx");
+      assert.match(l, /Noto_Sans_Thai/, "imports Noto_Sans_Thai from next/font/google");
+      assert.match(l, /--font-thai/, "css variable named --font-thai");
+      assert.doesNotMatch(l, /Prompt/, "no Prompt left in layout");
+      const css = read("app/globals.css");
+      assert.match(css, /var\(--font-thai\)/, ".font-display falls back to --font-thai");
+      assert.doesNotMatch(css, /--font-prompt/, "no stale --font-prompt reference");
+    });
+  },
 };
 
 const task = process.argv[2] ?? "all";
