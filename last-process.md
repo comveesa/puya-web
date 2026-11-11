@@ -6,6 +6,8 @@
 ## สถานะปัจจุบัน (อ่านก่อน)
 - **Phase ปัจจุบัน:** Phase 6 — Maintenance 🔵 (Redesign ครบแล้วทั้งไซต์, deploy จริง)
 - **กำลังทำ (2026-11-11):** 🎨 DESIGN PHASE — Modern Tropical Redesign proposal อยู่บน branch `design/puya-modern-tropical` (backup ที่ `backup/pre-redesign-2026-11-11`) — เอกสารใน `docs/redesign/` + โปรโตไทป์ใน `design-preview/` — **รอเจ้าของอนุมัติก่อนแตะ production code** ดู `docs/redesign/IMPLEMENTATION_ROADMAP.md`
+  - ✅ **D1 ตัดสินแล้ว:** ฟอนต์ไทย = **Noto Sans Thai (Variant B)** — เจ้าของเลือกเองเมื่อ 2026-11-11
+  - ⏳ รอตัดสิน: D2 สีปุ่ม CTA หลัก · D3 ขอบเขต hero · D4 เวลาเช็คอิน/เอาท์ (ข้อมูลจากเจ้าของ)
 - **เว็บออนไลน์:** https://puya-web-three.vercel.app
 - **เสร็จแล้ว:** Planning ✅ · Design ✅ (รีดีไซน์ Minimal Luxury) · Development ✅ · Testing ✅ · Deploy ✅
 - **ขั้นถัดไป:** Phase 6 Growth — Google Search Console + Bing, custom domain, ข้อมูลเช็คอิน/มัดจำ, รีวิว Maps เพิ่ม

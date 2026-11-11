@@ -34,6 +34,8 @@
 
 ## 4. ข้อเสนอแนะ (Recommendation)
 
+> **✅ สถานะ: เจ้าของเลือก Variant B — Noto Sans Thai (2026-11-11)** — ใช้เป็นฟอนต์ไทยของเว็บในการ implement ตาม roadmap
+
 **แนะนำ Variant B — Noto Sans Thai** ด้วยเหตุผล:
 
 1. **คู่กับ Playfair สวยกว่าแบบมีเหตุผล** — Playfair เป็น serif editorial ที่เส้นคม; คู่กับแซนส์เรขาคณิตแบบ Noto ให้ผลตัดกันแบบ "นิตยสารโรงแรม" ส่วน Prompt (โค้งมน) ทำให้คู่ฟอนต์เสีย "มุม" ที่ editorial luxury ควรมี
