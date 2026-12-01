@@ -14,6 +14,9 @@
 
 ## บันทึกการทำงาน
 
+### [2026-12-01] (35) แก้คำผิด alt text: ยางยางยักษ์ → ห่วงยางยักษ์
+- `lib/business.ts` poolImages (img1225) — ตรวจแล้วไม่เหลือคำว่า "ยางยาง" ในโค้ด/artifact · build ผ่าน · push → Pages redeploy
+
 ### [2026-12-01] (34) ย้าย hosting → Cloudflare Pages + โดเมน puyabeachvilla.com
 - **เหตุผล:** Vercel Hobby ห้ามใช้เชิงพาณิชย์ (ต้อง Pro $20/เดือน) — งบเจ้าของ ≤ 200 บาท/เดือน → Cloudflare Pages ฟรี, ใช้เชิงพาณิชย์ได้, edge กรุงเทพ
 - **สถาปัตยกรรมใหม่:** `output: "export"` + `images.unoptimized` → build เป็น `out/` แล้วอัปขึ้น Cloudflare Pages (ไม่มี Node runtime)
