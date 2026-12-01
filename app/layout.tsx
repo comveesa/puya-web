@@ -26,19 +26,19 @@ const playfair = Playfair_Display({
 const SITE =
   process.env.NEXT_PUBLIC_SITE_URL ?? "https://puyabeachvilla.com";
 
-/** Title ใส่คีย์เวิร์ดหลักครบ: พูลวิลล่าเทพา / ติดทะเล / สงขลา */
+/** Title — คีย์เวิร์ดหลักครบ: พูลวิลล่าเทพา / ติดทะเล / สงขลา / พูลวิลล่าส่วนตัว / สไลเดอร์ / จองตรงกับเจ้าของ */
 const TITLE =
-  "Puya Beach Villa พูลวิลล่าเทพา ติดทะเล สงขลา พูลวิลล่า 2 หลังริมหาดส่วนตัว";
+  "พูลวิลล่าเทพา ติดทะเล สงขลา | PUYA Beach Villa สระ+สไลเดอร์";
 
-/** Meta description — 155 ตัวอักษร (เกณฑ์ ≤160) คีย์เวิร์ดหลัก + จุดเด่น + ช่องทางจอง */
+/** Meta description — ≤160 ตัวอักษร คีย์เวิร์ดหลัก + จุดเด่น + ช่องทางจองตรง */
 const DESCRIPTION =
-  "พูลวิลล่าเทพาติดทะเล สงขลา 2 หลังริมหาดส่วนตัว 3 ห้องนอน รับ 12 คน สระว่ายน้ำ+สไลเดอร์ คาราโอเกะ BBQ จองตรงเจ้าของ โทร 092-861-3745";
+  "พูลวิลล่าส่วนตัว 2 หลังติดทะเลเทพา สงขลา รับ 12–24 คน สระว่ายน้ำ+สไลเดอร์ คาราโอเกะ BBQ จองตรงกับเจ้าของ โทร 092-861-3745";
 
 const OG_IMAGE = {
   url: "/images/og-puya.jpg",
   width: 1200,
   height: 630,
-  alt: "สระว่ายน้ำส่วนตัวและสไลเดอร์ของ Puya Beach Villa พูลวิลล่าเทพาติดทะเล สงขลา",
+  alt: "สระว่ายน้ำส่วนตัวและสไลเดอร์ของ PUYA Beach Villa พูลวิลล่าเทพาติดทะเล สงขลา",
 };
 
 /** สีแถบเบราว์เซอร์/PWA — Deep Teal (Modern Tropical, docs/redesign/DESIGN_SYSTEM.md) */
@@ -62,10 +62,18 @@ export async function generateMetadata({
       "พูลวิลล่าสงขลาติดทะเล",
       "พูลวิลล่าติดทะเล เทพา",
       "พูลวิลล่าเทพา สงขลา",
+      "พูลวิลล่าส่วนตัว สงขลา",
+      "ที่พักเทพา ติดทะเล",
       "ที่พักเทพา สงขลา",
       "บ้านพักติดทะเลเทพา",
+      "บ้านพักริมทะเล สงขลา",
       "พูลวิลล่า 12 คน สงขลา",
+      "พูลวิลล่า 24 คน",
+      "บ้านพักกลุ่มใหญ่ เทพา",
       "ที่พักริมทะเลสงขลา",
+      "ที่พักมีสไลเดอร์",
+      "แยกชุดครัวพุทธ/มุสลิม",
+      "จองตรงกับเจ้าของ",
     ],
     alternates: {
       canonical: "/",
@@ -75,12 +83,12 @@ export async function generateMetadata({
       index: true,
       follow: true,
     },
-    applicationName: "Puya Beach Villa",
+    applicationName: "PUYA Beach Villa",
     openGraph: {
       title: TITLE,
       description: DESCRIPTION,
       url: SITE,
-      siteName: "Puya Beach Villa",
+      siteName: "PUYA Beach Villa",
       type: "website",
       locale: "th_TH",
       images: [OG_IMAGE],

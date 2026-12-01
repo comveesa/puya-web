@@ -143,27 +143,36 @@ export function BookingPlanner() {
             <legend className="text-xs font-semibold uppercase tracking-[0.14em] text-stone-600">
               จำนวนผู้เข้าพัก
             </legend>
-            <div className="mt-2.5 inline-flex items-center gap-4 rounded-full border border-beige px-3 py-1.5">
+            <div className="mt-2.5 inline-flex items-center gap-3 rounded-full border border-beige bg-white p-2">
               <button
                 type="button"
                 onClick={() => setGuests((g) => Math.max(1, g - 1))}
                 aria-label="ลดจำนวนผู้เข้าพัก"
-                className="flex h-11 w-11 items-center justify-center rounded-full text-lg text-stone-600 transition hover:bg-sand"
+                className="flex h-11 w-11 items-center justify-center rounded-full border border-beige text-xl leading-none text-stone-700 transition hover:border-charcoal/30 hover:bg-sand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A5C33] disabled:cursor-not-allowed disabled:opacity-40"
+                disabled={guests <= 1}
               >
                 −
               </button>
-              <span className="min-w-14 text-center text-sm font-semibold text-ink">
-                {guests} คน
+              <span
+                aria-live="polite"
+                className="min-w-20 px-2 text-center text-base font-semibold tabular-nums text-ink"
+              >
+                {guests}
+                <span className="ml-1 text-sm font-normal text-stone-600">คน</span>
               </span>
               <button
                 type="button"
                 onClick={() => setGuests((g) => Math.min(24, g + 1))}
                 aria-label="เพิ่มจำนวนผู้เข้าพัก"
-                className="flex h-11 w-11 items-center justify-center rounded-full text-lg text-stone-600 transition hover:bg-sand"
+                className="flex h-11 w-11 items-center justify-center rounded-full border border-beige text-xl leading-none text-stone-700 transition hover:border-charcoal/30 hover:bg-sand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A5C33] disabled:cursor-not-allowed disabled:opacity-40"
+                disabled={guests >= 24}
               >
                 +
               </button>
             </div>
+            <p className="mt-2 text-xs text-stone-500">
+              สูงสุด 24 คน (จอง 2 หลังรวมกัน)
+            </p>
           </fieldset>
         </div>
 

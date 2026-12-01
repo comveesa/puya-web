@@ -41,18 +41,34 @@ const LODGING_JSONLD = {
   "@context": "https://schema.org",
   "@type": "LodgingBusiness",
   "@id": `${BUSINESS.url}/#lodging`,
-  name: BUSINESS.nameTh,
-  alternateName: BUSINESS.name,
+  name: BUSINESS.name,
+  alternateName: BUSINESS.nameTh,
+  description: BUSINESS.description,
   url: BUSINESS.url,
-  image: `${BUSINESS.url}${BUSINESS.heroImage}`,
+  image: Array.from(
+    new Set([
+      `${BUSINESS.url}${BUSINESS.heroImage}`,
+      ...BUSINESS.gallery.slice(0, 3).map((img) => `${BUSINESS.url}${img.src}`),
+    ]),
+  ),
   telephone: BUSINESS.phoneIntl,
-  // ลิงก์ Google Maps ตรงไปตรงมา — Google ใช้ยืนยันพิกัดและเกาะ Local Pack
+  // LINE ID จริงของเจ้าของ — ใช้ยืนยันช่องทางจองตรง
+  sameAs: [BUSINESS.facebook, BUSINESS.tiktok, BUSINESS.lineUrl, BUSINESS.googleMapsUrl],
   hasMap: BUSINESS.googleMapsUrl,
-  priceRange: "฿฿",
+  additionalProperty: [
+    { "@type": "PropertyValue", name: "LINE ID", value: BUSINESS.lineId },
+    { "@type": "PropertyValue", name: "จำนวนผู้เข้าพักสูงสุดต่อหลัง", value: BUSINESS.capacity },
+  ],
+  priceRange: "฿6,990–฿7,990 ต่อคืน",
+  currenciesAccepted: "THB",
+  checkinTime: "14:00",
+  checkoutTime: "11:00",
+  numberOfRooms: BUSINESS.bedrooms,
+  maximumAttendeeCapacity: BUSINESS.capacity * BUSINESS.villas,
   address: {
     "@type": "PostalAddress",
     streetAddress: BUSINESS.address.street,
-    addressLocality: BUSINESS.address.subdistrict,
+    addressLocality: BUSINESS.address.district,
     addressRegion: "สงขลา",
     postalCode: BUSINESS.address.postcode,
     addressCountry: BUSINESS.address.country,
@@ -62,15 +78,16 @@ const LODGING_JSONLD = {
     latitude: BUSINESS.geo.lat,
     longitude: BUSINESS.geo.lng,
   },
-  sameAs: [BUSINESS.facebook, BUSINESS.tiktok, BUSINESS.lineUrl, BUSINESS.googleMapsUrl],
   amenityFeature: [
     { "@type": "LocationFeatureSpecification", name: "Private Swimming Pool", value: true },
     { "@type": "LocationFeatureSpecification", name: "Water Slide", value: true },
     { "@type": "LocationFeatureSpecification", name: "Karaoke", value: true },
     { "@type": "LocationFeatureSpecification", name: "Pool Table", value: true },
     { "@type": "LocationFeatureSpecification", name: "Kitchen", value: true },
+    { "@type": "LocationFeatureSpecification", name: "Halal-friendly Kitchen", value: true },
     { "@type": "LocationFeatureSpecification", name: "BBQ Area", value: true },
     { "@type": "LocationFeatureSpecification", name: "Free WiFi", value: true },
+    { "@type": "LocationFeatureSpecification", name: "Air Conditioning", value: true },
     { "@type": "LocationFeatureSpecification", name: "Parking", value: true },
   ],
 };
@@ -188,13 +205,13 @@ export default function Home() {
               reveal
               eyebrow="About PUYA"
               title="เกี่ยวกับ PUYA Beach Villa"
-              desc={`พักผ่อนสุดชิลที่ Puya Beach Villa พูลวิลล่าสงขลาติดทะเล อำเภอเทพา บ้านพัก 2 หลังริมชายหาด บรรยากาศส่วนตัว สระว่ายน้ำพร้อมสไลเดอร์ ปิ้งย่างซีฟู้ด คาราโอเกะ และโต๊ะพูล จองบ้านพักติดทะเลสงขลากับเจ้าของโดยตรงได้แล้ววันนี้!`}
+              desc={`พักผ่อนสุดชิลที่ PUYA Beach Villa — พูลวิลล่าส่วนตัวติดทะเลเทพา สงขลา ที่พักเทพา ติดทะเลสำหรับครอบครัวและกลุ่มใหญ่ บ้านพักริมทะเลสงขลา 2 หลังริมหาดส่วนตัว พร้อมสระว่ายน้ำ+สไลเดอร์ ปิ้งย่างซีฟู้ด คาราโอเกะ และโต๊ะพูล จองตรงกับเจ้าของได้แล้ววันนี้!`}
             />
             <p className="mt-4 max-w-2xl leading-relaxed text-stone-600">
               พูลวิลล่าสงขลาติดทะเล {BUSINESS.villas} หลัง
               ขนาดและการตกแต่งเหมือนกันทุกหลัง — จองหลังเดียวพักได้ถึง{" "}
-              {BUSINESS.capacity} คน หรือจองทั้งสองหลังสำหรับกลุ่มใหญ่
-              พร้อมของใช้และอุปกรณ์ครบ
+              {BUSINESS.capacity} คน หรือจองทั้งสองหลังเป็นบ้านพักกลุ่มใหญ่เทพา
+              สำหรับพูลวิลล่า 24 คน พร้อมของใช้และอุปกรณ์ครบ
             </p>
             <dl className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4">
               {VILLA_STATS.map((s) => (
@@ -227,7 +244,7 @@ export default function Home() {
             reveal
             eyebrow="Villa 1 & Villa 2"
             title="พูลวิลล่าของเรา 2 หลัง ริมทะเล"
-            desc="สองหลังขนาดและอุปกรณ์เหมือนกันหมด — เลือกจองหลังเดียว 12 ท่าน หรือจองทั้งสองหลังสำหรับ 24 ท่าน หน่วยงาน หรือครอบครัวใหญ่สนุกได้เต็มที่กับพูลวิลล่าติดทะเลเทพาแห่งนี้ได้"
+            desc="สองหลังขนาดและอุปกรณ์เหมือนกันหมด — เลือกจองหลังเดียว 12 ท่าน หรือจองทั้งสองหลังสำหรับ 24 ท่าน เหมาะกับบ้านพักกลุ่มใหญ่ เทพา หน่วยงาน หรือครอบครัวใหญ่ที่มองหาพูลวิลล่าติดทะเลเทพา"
           />
           <div data-reveal className="mt-14 grid gap-6 md:grid-cols-2 md:gap-8">
             <VillaCard title="พูลวิลล่า 1" image={BUSINESS.villaImages[0]} />

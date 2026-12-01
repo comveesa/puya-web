@@ -14,6 +14,15 @@
 
 ## บันทึกการทำงาน
 
+### [2026-12-01] (36) แก้คำผิด + SEO/JSON-LD + UI stepper (ตามรีวิวเจ้าของ)
+- **คำผิด/alt:** `พุลวิลล่า` → `พูลวิลล่า` (2 จุด) · `ยางยางยักษ์` → `ห่วงยางยักษ์` · `วงยางรูปเป็ดคน` → `ห่วงยางรูปเป็ด` (2 จุด) · `แก้วเก็บได้` → `แก้วเก็บความเย็น` · `พลิกวิวบ้านขาว` → `พร้อมวิวบ้านสีขาว`
+- **SEO:** title ใหม่ ≤60 ตัวอักษร ("พูลวิลล่าเทพา ติดทะเล สงขลา | PUYA Beach Villa สระ+สไลเดอร์") · description ใหม่ 121 ตัวอักษร · keywords เพิ่มชุดรอง (ที่พักเทพา ติดทะเล / บ้านพักริมทะเล สงขลา / พูลวิลล่า 24 คน / บ้านพักกลุ่มใหญ่ เทพา / จองตรงกับเจ้าของ)
+- **เนื้อหา:** ใส่คีย์เวิร์ดรองแบบธรรมชาติใน About + Villa sections · `BUSINESS.description` ใช้ร่วม metadata/JSON-LD
+- **แบรนด์:** มาตรฐานเดียว "PUYA Beach Villa" ทุกจุดบนเว็บ (metadata, manifest, About)
+- **JSON-LD LodgingBusiness:** เพิ่ม description, image array, checkin 14:00/checkout 11:00, numberOfRooms, maximumAttendeeCapacity 24, priceRange 6,990–7,990, LINE ID `puyabeach` (additionalProperty), Halal-friendly Kitchen, Air Conditioning · คง FAQPage
+- **UI:** stepper จำนวนผู้เข้าพัก — ปุ่ม − / + มีกรอบแยก มีระยะห่างชัด, ตัวเลข `tabular-nums`, disabled ที่ขอบ 1/24, `aria-live`, คำใบ้ "สูงสุด 24 คน"
+- **Gate:** tsc 0 · build 0 · `verify:hosting` 13/13 · `verify-redesign` 9/9
+
 ### [2026-12-01] (35) แก้คำผิด alt text: ยางยางยักษ์ → ห่วงยางยักษ์
 - `lib/business.ts` poolImages (img1225) — ตรวจแล้วไม่เหลือคำว่า "ยางยาง" ในโค้ด/artifact · build ผ่าน · push → Pages redeploy
 

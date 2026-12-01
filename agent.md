@@ -37,9 +37,11 @@
 
 ### กติกา SEO ที่ผูกไว้กับโค้ด
 - H1 เดียว: "พูลวิลล่าเทพา ติดทะเล สงขลา – PUYA Beach Villa" (ใน Hero เท่านั้น)
-- Title: "Puya Beach Villa พูลวิลล่าเทพา ติดทะเล สงขลา พูลวิลล่า 2 หลังริมหาดส่วนตัว" (ใน `app/layout.tsx` — ใช้ `generateMetadata` อ่านโดเมนจาก env `NEXT_PUBLIC_SITE_URL`)
-- Keyword หลัก: พูลวิลล่าเทพา / พูลวิลล่าเทพาติดทะเล / พูลวิลล่าติดทะเล เทพา / พูลวิลล่าเทพา สงขลา — ใช้เป็นธรรมชาติ ห้าม stuffing
-- JSON-LD: LodgingBusiness + FAQPage (FAQ แสดงจริงบนหน้า `<details>` — แก้ FAQ คู่กันที่หน้า + `FAQ_ITEMS`)
+- Title: "พูลวิลล่าเทพา ติดทะเล สงขลา | PUYA Beach Villa สระ+สไลเดอร์" (ใน `app/layout.tsx` — ใช้ `generateMetadata` อ่านโดเมนจาก env `NEXT_PUBLIC_SITE_URL`)
+- Meta description: "พูลวิลล่าส่วนตัว 2 หลังติดทะเลเทพา สงขลา รับ 12–24 คน สระว่ายน้ำ+สไลเดอร์ คาราโอเกะ BBQ จองตรงกับเจ้าของ โทร 092-861-3745" (≤160 ตัวอักษร)
+- Keyword หลัก: พูลวิลล่าเทพา / พูลวิลล่าเทพาติดทะเล / พูลวิลล่าติดทะเล เทพา / พูลวิลล่าเทพา สงขลา · รอง: ที่พักเทพา ติดทะเล / บ้านพักริมทะเล สงขลา / พูลวิลล่า 24 คน / บ้านพักกลุ่มใหญ่ เทพา / แยกชุดครัวพุทธ-มุสลิม / จองตรงกับเจ้าของ — ใช้เป็นธรรมชาติ ห้าม stuffing
+- แบรนด์เขียนมาตรฐานเดียว: **PUYA Beach Villa** (ยกเว้น URL/ชื่อบัญชีบนแพลตฟอร์มภายนอก)
+- JSON-LD: LodgingBusiness (ที่อยู่ + geo 6.8772047, 100.9557731 + เบอร์ + LINE ID `puyabeach`) + FAQPage (FAQ แสดงจริงบนหน้า `<details>` — แก้ FAQ คู่กันที่หน้า + `FAQ_ITEMS`)
 - sitemap.xml + robots.txt สร้างอัตโนมัติจาก `app/sitemap.ts` / `app/robots.ts`
 - canonical → `https://puyabeachvilla.com` (อ่านจาก `NEXT_PUBLIC_SITE_URL` ใน `app/layout.tsx` — แก้โดเมนที่ env จุดเดียว ทุกไฟล์ใช้ค่าเดียวกัน)
 - Contrast: ปุ่ม LINE ใช้เขียวเข้ม `#0A5C33` (ไม่ใช่ LINE เขียวสด #06C755 เพราะ contrast ขาวไม่ผ่าน AA)

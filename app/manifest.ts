@@ -6,10 +6,10 @@ export const dynamic = "force-static";
 /** PWA manifest — ธีมสี Deep Teal (Modern Tropical, docs/redesign/DESIGN_SYSTEM.md) */
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Puya Beach Villa พูลวิลล่าเทพา ติดทะเล สงขลา",
+    name: "PUYA Beach Villa พูลวิลล่าเทพา ติดทะเล สงขลา",
     short_name: "PUYA",
     description:
-      "พูลวิลล่าเทพาติดทะเล สงขลา 2 หลังริมหาดส่วนตัว จองตรงเจ้าของ โทร 092-861-3745",
+      "พูลวิลล่าส่วนตัว 2 หลังติดทะเลเทพา สงขลา รับ 12–24 คน สระว่ายน้ำ+สไลเดอร์ จองตรงกับเจ้าของ โทร 092-861-3745",
     start_url: "/",
     display: "standalone",
     background_color: "#FDFBF7",
