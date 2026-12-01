@@ -1,0 +1,18 @@
+# Cloudflare Pages custom headers — Next.js copies public/ → out/ ตอน build
+# ค่าเริ่มต้นของ Pages = `public, max-age=0, must-revalidate` ทุกไฟล์
+# จึงตั้ง cache เองสำหรับ asset ที่เปลี่ยนชื่อตาม content hash อยู่แล้ว
+# เอกสาร: https://developers.cloudflare.com/pages/configuration/headers/
+
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: geolocation=(), microphone=(), camera=()
+
+# build asset ของ Next.js มี hash ในชื่อไฟล์ → cache 1 ปีได้ปลอดภัย
+/_next/static/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# รูปใช้ชื่อไฟล์คงที่ (img1928.webp ฯลฯ) → 7 วัน
+# ไม่ใช้ immutable เพราะถ้าเจ้าของเปลี่ยนรูปโดยใช้ชื่อเดิม ผู้ใช้จะยังเห็นรูปเก่า
+/images/*
+  Cache-Control: public, max-age=604800

@@ -34,6 +34,14 @@ const TASKS = {
         assert.match(src, /puyabeachvilla\.com/, "fallback = puyabeachvilla.com");
       });
     }
+
+    test("public/_headers caches hashed build assets and sets security headers", () => {
+      const h = read("public/_headers");
+      assert.match(h, /\/_next\/static\/\*[\s\S]*max-age=31536000,\s*immutable/, "immutable for /_next/static");
+      assert.match(h, /\/images\/\*[\s\S]*max-age=\d+/, "browser cache for /images");
+      assert.match(h, /X-Content-Type-Options:\s*nosniff/i, "nosniff");
+      assert.match(h, /Referrer-Policy:\s*strict-origin-when-cross-origin/i, "referrer policy");
+    });
   },
 
   /* ---- Task 2: artifact หลัง build ต้องชี้โดเมนใหม่ ---- */
@@ -60,6 +68,15 @@ const TASKS = {
       const html = readFileSync(join(out, "index.html"), "utf8");
       assert.match(html, /rel="canonical" href="https:\/\/puyabeachvilla\.com\/?"/);
       assert.match(html, /property="og:url" content="https:\/\/puyabeachvilla\.com\/?"/);
+    });
+
+    test("out/index.txt home payload exists", () => {
+      assert.ok(existsSync(join(out, "index.txt")), "RSC payload for static export");
+    });
+
+    test("out/_headers is copied for Cloudflare Pages", () => {
+      const h = readFileSync(join(out, "_headers"), "utf8");
+      assert.match(h, /max-age=31536000,\s*immutable/);
     });
 
     test("no vercel.app string anywhere in out/", () => {

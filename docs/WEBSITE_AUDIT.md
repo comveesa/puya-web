@@ -3,6 +3,8 @@
 > วันที่ตรวจ: 2026-11-11 · ผู้ตรวจ: Senior Web Designer / UI-UX / Frontend Architect
 > ขอบเขต: **ตรวจสอบอย่างเดียว — ไม่มีการแก้ไขโค้ดใด ๆ ในรอบนี้**
 > เป้าหมายของรอบถัดไป: รีดีไซน์สู่ **Modern Tropical / Modern Minimal** — พรีเมียม อบอุ่น สะอาดตา เพิ่ม Conversion การจอง
+>
+> **อัปเดต 2026-12-01:** ย้าย hosting → **Cloudflare Pages** (static export) + โดเมนจริง **https://puyabeachvilla.com** — ปิด P0 ข้อ 2–3 และ P3 "custom domain" แล้ว (GSC Domain property verified, sitemap **Success**) · รายละเอียดใน `last-process.md`
 
 ---
 
@@ -17,7 +19,7 @@
 | Components | 8 ไฟล์ใน `components/` — client components เฉพาะที่จำเป็น: `SiteHeader`, `GalleryLightbox`, `BookingPlanner`, `ScrollReveal` · server: `BookingCta`, `SectionHeading`, `StickyBookBar`, `SiteFooter` |
 | Data layer | `lib/business.ts` = **Single source of truth** (ข้อมูลธุรกิจ/ราคา/รูป/FAQ) · `lib/pricing.ts` = pure functions คิดราคาประมาณการ |
 | Backend | **ไม่มี** — การจองจบที่ LINE (`~puyabeach` บัญชีบุคคล) / โทรศัพท์ (Flow A ตามที่เจ้าของเลือก) |
-| Deploy | Vercel auto-deploy จาก `main` → https://puya-web-three.vercel.app (custom domain ยังไม่มี) |
+| Deploy | **Cloudflare Pages** — static export (`out/`) auto-deploy จาก `main` → https://puyabeachvilla.com (`www` → 301 ไป apex) |
 | Dependencies | รันไทม์มีแค่ next/react/react-dom — **ไม่มีไลบรารีภายนอกเพิ่มเติม** (animation ทำด้วย IntersectionObserver + CSS เอง) |
 | Tooling | `scripts/convert-images.mjs` (HEIC→WebP), `scripts/make-og.mjs` (og:image 1200×630) · sharp/heic-convert เป็น devDependency |
 | เอกสารประกอบ | `agent.md` (คู่มือโปรเจกต์), `last-process.md` (สถานะล่าสุด), `docs/superpowers/` (spec + plan รอบ Premium Overhaul 2026-11-10) |
@@ -88,8 +90,8 @@
 
 ### 🔴 ควรแก้เร็ว
 1. **ไม่มี favicon / apple-touch-icon / theme-color / web manifest** — ไฟล์ HTML จริงไม่มี `<link rel="icon">` ทั้งหมด กระทบแบรนด์บน SERP, แท็บเบราว์เซอร์, หน้าจอมือถือ, และ Lighthouse Best Practices ในอนาคต
-2. **`app/robots.ts` + `app/sitemap.ts` hardcode โดเมน** `https://puya-web-three.vercel.app` ขัดกับ `layout.tsx` ที่อ่านจาก `NEXT_PUBLIC_SITE_URL` — เมื่อขึ้น custom domain วันหนึ่ง sitemap/robots จะชี้ผิดที่ (bug รอเวลา)
-3. **ยังอยู่บน subdomain `vercel.app`** — ไม่มี custom domain (จดไว้ในแผน Phase 6 แล้ว) มีผลต่อความน่าเชื่อถือและ authority ระยะยาว
+2. **`app/robots.ts` + `app/sitemap.ts` hardcode โดเมน** `https://puya-web-three.vercel.app` ขัดกับ `layout.tsx` ที่อ่านจาก `NEXT_PUBLIC_SITE_URL` — เมื่อขึ้น custom domain วันหนึ่ง sitemap/robots จะชี้ผิดที่ (bug รอเวลา) — ✅ **แก้แล้ว 2026-12-01** (อ่าน env + fallback โดเมนจริง)
+3. **ยังอยู่บน subdomain `vercel.app`** — ไม่มี custom domain (จดไว้ในแผน Phase 6 แล้ว) มีผลต่อความน่าเชื่อถือและ authority ระยะยาว — ✅ **แก้แล้ว 2026-12-01** (`puyabeachvilla.com` + GSC verified)
 
 ### 🟡 ควรปรับ
 4. **JSON-LD LodgingBusiness ยังเติมได้อีกจากข้อมูลจริงที่มี** — เช่น `checkinTime/checkoutTime` (ต้องถามเจ้าของ), ราคาจริงผ่าน `makesOffer`/`Offer` (6,990/7,990 เป็นข้อมูลจริงแล้ว), `numberOfRooms`
@@ -178,7 +180,7 @@
 
 ### P0 — Quick Wins (ความเสี่ยงต่ำ, คุณค่าสูง, ~ครึ่งวัน)
 - [ ] เพิ่ม `app/icon.svg` + `app/apple-icon.png` + `theme-color` + manifest (แก้จุด SEO สำคัญสุด)
-- [ ] แก้ `robots.ts`/`sitemap.ts` อ่านโดเมนจาก `NEXT_PUBLIC_SITE_URL` เช่นเดียวกับ layout
+- [x] แก้ `robots.ts`/`sitemap.ts` อ่านโดเมนจาก `NEXT_PUBLIC_SITE_URL` เช่นเดียวกับ layout
 - [ ] เปิด AVIF: `formats: ["image/webp", "image/avif"]`
 - [ ] Touch target ≥44px (stepper), `min` วันเช็คอิน = วันนี้, ปรับ padding ท้าย section booking
 - [ ] Dynamic import `BookingPlanner` (ลด First Load JS ของ route หลัก)
@@ -199,7 +201,7 @@
 - [ ] QA ทุกจุดเดิม: Lighthouse, static HTML checklist (H1/เบอร์/ราคา/JSON-LD/รูป 16), มือถือ 390px
 
 ### P3 — Growth & Content (ต่อเนื่อง)
-- [ ] Custom domain + อัปเดต canonical/sitemap/OG ผ่าน env (หลังแก้ P0 ข้อ 2)
+- [x] Custom domain + อัปเดต canonical/sitemap/OG ผ่าน env (หลังแก้ P0 ข้อ 2) — `puyabeachvilla.com` 2026-12-01
 - [ ] Google Search Console + Bing + Analytics
 - [ ] เก็บข้อมูลจากเจ้าของเพิ่ม: เวลาเช็คอิน/เอาท์, เงื่อนไขจอง (แล้วเติม FAQ + JSON-LD `checkinTime` ฯลฯ)
 - [ ] รีวิวจริงบน Maps เพิ่ม → อัปเดตโซน Reviews (ห้ามแต่ง)
@@ -217,7 +219,7 @@
 **ช่องว่างสำคัญ 4 กลุ่ม:**
 1. **ตัวตนทางสายตา** — ยังไม่มี Deep Teal/Soft Gold และภาษา Modern Tropical ไม่มี favicon/โลโก้ ไอคอนใช้ emoji
 2. **จุดตายของ conversion** — BookingPlanner อยู่ล่างสุด, จุดเด่น "ติดทะเล" ไม่โดด, วิลล่า 1/2 ซ้ำซากจนตัดสินใจไม่ได้
-3. **SEO จุดเล็กที่กระทบใหญ่** — favicon หายทั้งชุด, robots/sitemap hardcode โดเมน, ยังไม่มี custom domain
+3. **SEO จุดเล็กที่กระทบใหญ่** — favicon หายทั้งชุด, robots/sitemap hardcode โดเมน, ยังไม่มี custom domain (**✅ ทั้งหมดแก้แล้ว 2026-12-01**)
 4. **Performance** — 90–91 ยอมรับได้แต่เปิด AVIF และ dynamic import จะดีขึ้นอีกโดยแทบไม่เสียค่าใด
 
 **คำแนะนำ:** เริ่ม P0 ทันที (เสี่ยงต่ำ ได้ผลแน่) → ตัดสินใจ 8.4 ผ่าน mockup → P1/P2 รีดีไซน์ตาม roadmap → P3 ต่อเนื่องหลังขึ้น custom domain

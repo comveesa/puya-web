@@ -4,19 +4,28 @@
 > รายการใหม่เพิ่มไว้ด้านบนสุดของส่วน "บันทึกการทำงาน"
 
 ## สถานะปัจจุบัน (อ่านก่อน)
-- **Phase ปัจจุบัน:** Phase 6 — Maintenance 🔵 (Redesign ครบแล้วทั้งไซต์, deploy จริง)
-- **กำลังทำ (2026-11-11):** 🎨 DESIGN PHASE — Modern Tropical Redesign proposal อยู่บน branch `design/puya-modern-tropical` (backup ที่ `backup/pre-redesign-2026-11-11`) — เอกสารใน `docs/redesign/` + โปรโตไทป์ใน `design-preview/` — **รอเจ้าของอนุมัติก่อนแตะ production code** ดู `docs/redesign/IMPLEMENTATION_ROADMAP.md`
-  - ✅ **D1 ตัดสินแล้ว:** ฟอนต์ไทย = **Noto Sans Thai (Variant B)** — เจ้าของเลือกเองเมื่อ 2026-11-11
-  - ✅ **D2 ตัดสินแล้ว:** ปุ่ม CTA หลัก = **Deep Teal + ไอคอน LINE** · ✅ **D3:** ปรับ hero ตามแบบที่เสนอ · ✅ **D4:** เช็คอิน **14:00** / เช็คเอาท์ **11:00** (ข้อมูลจริงจากเจ้าของ)
-  - 🚀 **เจ้าของอนุมัติเริ่ม implement แล้ว** — ทำตาม IMPLEMENTATION_ROADMAP.md Phase 1→4 บน branch เดิม, push เฉพาะเมื่อเจ้าของสั่ง
-  - ✅ **Phase 1 (Foundations) เสร็จ 2026-11-11:** favicon ชุดใหม่ (icon.svg/apple-icon/manifest/theme-color) · robots/sitemap อ่าน NEXT_PUBLIC_SITE_URL · AVIF · tokens สีใหม่ใน @theme · ฟอนต์ไทย Noto Sans Thai (D1) · BookingPlanner lazy-load + stepper 44px + เช็คอินย้อนหลังไม่ได้ — QA gate ผ่านทั้งหมด (build, First Load 118 kB, Lighthouse Perf 95/A11y 100/BP 100/SEO 100) — ขั้นถัดไป: Phase 2 (components ผิวใหม่) รอเจ้าของสั่งเริ่ม
-- **เว็บออนไลน์:** https://puya-web-three.vercel.app
-- **เสร็จแล้ว:** Planning ✅ · Design ✅ (รีดีไซน์ Minimal Luxury) · Development ✅ · Testing ✅ · Deploy ✅
-- **ขั้นถัดไป:** Phase 6 Growth — Google Search Console + Bing, custom domain, ข้อมูลเช็คอิน/มัดจำ, รีวิว Maps เพิ่ม
+- **Phase ปัจจุบัน:** Phase 6 — Maintenance 🔵 (ย้าย hosting เสร็จ เว็บ live บนโดเมนจริง)
+- **เว็บออนไลน์:** https://puyabeachvilla.com — Cloudflare Pages (static export) auto-deploy จาก `main`
+- **Migration (2026-12-01) เสร็จ:** Vercel → Cloudflare Pages เพราะ Hobby ห้ามใช้เชิงพาณิชย์ · โดเมน `puyabeachvilla.com` (Cloudflare Registrar) · `www` → 301 · GSC verified + sitemap **Success**
+- **เสร็จแล้ว:** Planning ✅ · Design ✅ (Modern Tropical) · Development ✅ · Testing ✅ · Deploy ✅ · Migration ✅
+- **ขั้นถัดไป:** Vercel 301 → ลบโปรเจกต์ Vercel (หลัง 1–2 เดือน) · Bing Webmaster + Analytics · ข้อมูลเช็คอิน/เงื่อนไขมัดจำ · รีวิว Maps เพิ่ม
 
 ---
 
 ## บันทึกการทำงาน
+
+### [2026-12-01] (34) ย้าย hosting → Cloudflare Pages + โดเมน puyabeachvilla.com
+- **เหตุผล:** Vercel Hobby ห้ามใช้เชิงพาณิชย์ (ต้อง Pro $20/เดือน) — งบเจ้าของ ≤ 200 บาท/เดือน → Cloudflare Pages ฟรี, ใช้เชิงพาณิชย์ได้, edge กรุงเทพ
+- **สถาปัตยกรรมใหม่:** `output: "export"` + `images.unoptimized` → build เป็น `out/` แล้วอัปขึ้น Cloudflare Pages (ไม่มี Node runtime)
+- **โดเมนจุดเดียว:** `NEXT_PUBLIC_SITE_URL` ใช้ทั้ง `app/layout.tsx` / `app/robots.ts` / `app/sitemap.ts` / `lib/business.ts` — fallback = `https://puyabeachvilla.com`; ไม่มี `vercel.app` เหลือในโค้ด/artifact
+- **Next 15.5 บังคับ:** metadata routes (`robots`/`sitemap`/`manifest`) ต้องมี `export const dynamic = "force-static"` ไม่งั้น build fail
+- **Gate ใหม่:** `scripts/verify-hosting.mjs` (`npm run verify:hosting`) — source RED 5/5 → GREEN 6/6 · dist 7/7 · `verify-redesign` 9/9 ยังผ่าน
+- **Cloudflare:** Pages project `puya-web`, production branch `main` (merge fast-forward จาก `design/puya-modern-tropical` 12 commits), env `NODE_VERSION=22` + `NEXT_PUBLIC_SITE_URL`
+- **โดเมน/DNS:** จดที่ Cloudflare Registrar (~$11.17/ปี ≈ 390 บาท/ปี); GSC Domain property verify ด้วย TXT record; `http → https` (Always Use HTTPS) + `www → apex` 301 (Bulk Redirects — Redirect Rule ไม่ยิงกับ Pages custom domain)
+- **`public/_headers`:** cache `/_next/static/*` 1 ปี immutable + `/images/*` 7 วัน + nosniff/Referrer-Policy/Permissions-Policy (แก้ default `max-age=0` ของ Pages)
+- **GSC:** ยื่น `https://puyabeachvilla.com/sitemap.xml` → สถานะ **Success** (2026-12-01)
+- **ตรวจ live (curl + fetch):** apex 200 (BKK), www 301, canonical/og:url/og:image ถูก, sitemap/robots ถูก, 404 ถูก, asset 200 ครบ
+- **ค้าง:** 301 redirect ที่ Vercel + ลบโปรเจกต์ (หลัง 1–2 เดือน) · Bing Webmaster/Analytics · เปิด Subpath matching + Preserve path suffix ใน Bulk Redirect list
 
 ### [2026-11-10] (33) Premium Overhaul #9: รีวิวทั้ง branch + แก้ตามผลรีวิว + วัด Performance
 - **รีวิวโดย subagent (84d1b5a..1d05625):** With fixes — ข้อจำกัดถากผ่านครบ (H1/meta/JSON-LD/ราคา/hero ไม่แตะ/ไม่เพิ่ม dependency) · ไม่มี Critical

@@ -15,7 +15,7 @@
 | ชื่อโซนที่พัก | จอดรถ, พูลวิลล่า 1, พูลวิลล่า 2 (หลังพัก 2 หลัง ตกแต่งเหมือนกัน) |
 | เป้าหมาย | เว็บพรีเซนต์ภาษาไทย ไม่มีระบบจองในเว็บ — นำทางลูกค้าไปติดต่อผ่านโซเชียล |
 | ภาษาบนเว็บ | ไทยเท่านั้น |
-| ธีม | Minimal Luxury / Editorial Luxury — Clean White / Warm Beige `#e8dfcf` / Sand `#f6f2ea` / Dark Charcoal `#26292e` (token ใน `app/globals.css` @theme) · ฟอนต์ display: **Playfair Display** (เฉพาะตัวเลขราคา/สถิติ/วลีอังกฤษ — ข้อความไทยใช้ Prompt ทั้งหมด) · การ์ดกรอบ hairline `border-beige` · scroll reveal (no-JS safe + reduced-motion) |
+| ธีม | Minimal Luxury / Editorial Luxury — Clean White / Warm Beige `#e8dfcf` / Sand `#f6f2ea` / Dark Charcoal `#26292e` (token ใน `app/globals.css` @theme) · ฟอนต์ display: **Playfair Display** (เฉพาะตัวเลขราคา/สถิติ/วลีอังกฤษ — ข้อความไทยใช้ **Noto Sans Thai** ทั้งหมด) · การ์ดกรอบ hairline `border-beige` · scroll reveal (no-JS safe + reduced-motion) |
 | การจอง | Flow A ไม่มี backend — ฟอร์ม `BookingPlanner` (section 12 `#booking`) ให้ผู้ใช้เลือกวิลล่า/วันที่/จำนวนคน คำนวณราคาประมาณการ + มัดจำ จาก `lib/pricing.ts` แล้วคัดลอกข้อความ + เปิด LINE ต่อ (ไม่ส่งข้อมูลไปเซิร์ฟเวอร์) |
 
 ### ช่องทางติดต่อ (ใช้ในเว็บ)
@@ -41,7 +41,7 @@
 - Keyword หลัก: พูลวิลล่าเทพา / พูลวิลล่าเทพาติดทะเล / พูลวิลล่าติดทะเล เทพา / พูลวิลล่าเทพา สงขลา — ใช้เป็นธรรมชาติ ห้าม stuffing
 - JSON-LD: LodgingBusiness + FAQPage (FAQ แสดงจริงบนหน้า `<details>` — แก้ FAQ คู่กันที่หน้า + `FAQ_ITEMS`)
 - sitemap.xml + robots.txt สร้างอัตโนมัติจาก `app/sitemap.ts` / `app/robots.ts`
-- canonical → `https://puya-web-three.vercel.app` (แก้ตรงเดียวใน `app/layout.tsx` หากเปลี่ยนโดเมน)
+- canonical → `https://puyabeachvilla.com` (อ่านจาก `NEXT_PUBLIC_SITE_URL` ใน `app/layout.tsx` — แก้โดเมนที่ env จุดเดียว ทุกไฟล์ใช้ค่าเดียวกัน)
 - Contrast: ปุ่ม LINE ใช้เขียวเข้ม `#0A5C33` (ไม่ใช่ LINE เขียวสด #06C755 เพราะ contrast ขาวไม่ผ่าน AA)
 
 ---
@@ -52,7 +52,7 @@
 |---|---|
 | VS Code + OpenCode | พัฒนาโค้ด |
 | Git + GitHub (บัญชี `comveesa`) | เก็บโค้ด, backup |
-| Vercel | Deploy เว็บขึ้นอินเทอร์เน็ต |
+| Cloudflare Pages | Deploy เว็บขึ้นอินเทอร์เน็ต (static export → `out/`) + จัดการ DNS/โดเมน |
 | Next.js (App Router) + Tailwind CSS | Frontend framework |
 | npm (sharp + heic-convert) | แปลงรูป HEIC → WebP |
 
@@ -72,7 +72,7 @@
   6. Facilities 7. Pricing & Booking 8. Gallery 9. Reviews (ลิงก์รีวิวจริง) 10. Location & Maps
   11. FAQ `<details>` 12. Final Booking CTA
 - Component แยกใน `components/`: SiteHeader, StickyBookBar, SiteFooter, BookingCta (ปุ่ม LINE/โทร ใช้ซ้ำได้), SectionHeading
-- Font: Prompt (next/font, subsets thai+latin)
+- Font: Noto Sans Thai (next/font, subsets thai+latin)
 
 ### Phase 3: Development — ✅ เสร็จ (Redesign 2026-11-08)
 - ✅ `lib/business.ts` — ข้อมูลธุรกิจ + รูป + ราคา + FAQ (แหล่งเดียว)
@@ -87,7 +87,10 @@
 - ⚠️ เกร็ด: ห้ามรัน `npm run build` ขณะ `npm run dev` เปิดอยู่ — cache .next พัง (ต้องลบ .next + restart)
 
 ### Phase 5: Deployment — ✅ เสร็จ
-- Live: https://puya-web-three.vercel.app (auto-deploy จาก main ทุกครั้งที่ push)
+- Live: https://puyabeachvilla.com (Cloudflare Pages, static export จาก `main` — 2026-12-01)
+- เดิมอยู่บน Vercel (`puya-web-three.vercel.app`) — ย้ายออกเพราะ Hobby plan ห้ามใช้เชิงพาณิชย์; เก็บ Vercel ไว้ทำ 301 redirect ชั่วคราว
+- `www.puyabeachvilla.com` → 301 → apex (Bulk Redirects เพราะ Redirect Rule ไม่ยิงกับ Pages custom domain)
+- ตรวจ invariant: `npm run verify:hosting` (source) / `... dist` (หลัง build) · `scripts/verify-redesign.mjs` (ของเดิม)
 
 ### รอบ Premium Overhaul — ✅ เสร็จ (2026-11-10)
 - แผน: `docs/superpowers/plans/2026-11-10-puya-premium-overhaul.md` (design doc อนุมัติแล้วใน `docs/superpowers/specs/`)
@@ -99,7 +102,8 @@
 - QA สุดท้าย: Lighthouse 100/100/100 · static HTML checklist ครบ (H1/SEO/JSON-LD/ราคา/รูป 16)
 
 ### Phase 6: Maintenance — 🔵 ทำต่อเนื่อง
-- แผนเพิ่มอันดับต่อจากนี้: ลงทะเบียน Google Search Console + Bing, ติดตั้ง Analytics, เก็บข้อมูล check-in เงื่อนไขมัดจำ, รีวิวถ่ายขึ้น Maps เพิ่ม, custom domain + Share OG image ขนาด 1200×630
+- ✅ Custom domain `puyabeachvilla.com` + GSC Domain property verified + ยื่น sitemap สำเร็จ (2026-12-01)
+- เหลือ: Bing Webmaster Tools, Analytics, ข้อมูล check-in/เงื่อนไขมัดจำ, รีวิว Maps เพิ่ม, 301 redirect จาก Vercel → ลบโปรเจกต์ Vercel
 
 ---
 
