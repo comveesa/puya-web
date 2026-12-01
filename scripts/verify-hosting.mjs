@@ -42,6 +42,15 @@ const TASKS = {
       assert.match(h, /X-Content-Type-Options:\s*nosniff/i, "nosniff");
       assert.match(h, /Referrer-Policy:\s*strict-origin-when-cross-origin/i, "referrer policy");
     });
+
+    test("vercel.json 301-redirects legacy host to canonical domain", () => {
+      const cfg = JSON.parse(read("vercel.json"));
+      assert.ok(Array.isArray(cfg.redirects), "redirects array");
+      const rule = cfg.redirects.find((r) => r.source === "/(.*)");
+      assert.ok(rule, "catch-all redirect from legacy Vercel deployment");
+      assert.match(rule.destination, /^https:\/\/puyabeachvilla\.com\/\$1$/, "keeps path suffix");
+      assert.equal(rule.statusCode, 301, "permanent 301 (not 308)");
+    });
   },
 
   /* ---- Task 2: artifact หลัง build ต้องชี้โดเมนใหม่ ---- */
