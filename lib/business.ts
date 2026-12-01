@@ -4,6 +4,10 @@
  * ข้อมูลทั้งหมดมาจากเจ้าของจริง — ห้ามแต่งรีวิว/คะแนน/ข้อมูลธุรกิจที่ไม่มีจริง
  */
 
+/** โดเมนหลัก — env เดียวกับ layout.tsx/robots.ts/sitemap.ts (ตั้งใน Cloudflare Pages) */
+const SITE_URL =
+  process.env.NEXT_PUBLIC_SITE_URL ?? "https://puyabeachvilla.com";
+
 export const BUSINESS = {
   name: "PUYA Beach Villa",
   nameTh: "PUYA Beach Villa พูย่า บีช วิลล่า",
@@ -32,7 +36,7 @@ export const BUSINESS = {
   mapEmbed:
     "https://maps.google.com/maps?q=PUYA%20Beach%20Villa%20%E0%B8%9E%E0%B8%B9%E0%B8%A2%E0%B9%88%E0%B8%B2%20%E0%B8%9A%E0%B8%B5%E0%B8%8A%20%E0%B8%A7%E0%B8%B4%E0%B8%A5%E0%B8%A5%E0%B9%88%E0%B8%B2&z=15&output=embed",
 
-  url: "https://puya-web-three.vercel.app",
+  url: SITE_URL,
 
   heroImage: "/images/img1928.webp",
 

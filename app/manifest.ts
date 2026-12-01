@@ -1,5 +1,8 @@
 import type { MetadataRoute } from "next";
 
+/** static export: metadata route ต้องถูก generate ตอน build */
+export const dynamic = "force-static";
+
 /** PWA manifest — ธีมสี Deep Teal (Modern Tropical, docs/redesign/DESIGN_SYSTEM.md) */
 export default function manifest(): MetadataRoute.Manifest {
   return {

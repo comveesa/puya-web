@@ -21,10 +21,10 @@ const playfair = Playfair_Display({
 
 /**
  * URL โดเมนหลัก — ตั้งค่าผ่าน env ได้ (ตอนเปลี่ยน custom domain
- * ใส่ NEXT_PUBLIC_SITE_URL=https://โดเมนใหม่ ใน Vercel แค่จุดเดียว)
+ * ใส่ NEXT_PUBLIC_SITE_URL=https://โดเมนใหม่ ใน Cloudflare Pages แค่จุดเดียว)
  */
 const SITE =
-  process.env.NEXT_PUBLIC_SITE_URL ?? "https://puya-web-three.vercel.app";
+  process.env.NEXT_PUBLIC_SITE_URL ?? "https://puyabeachvilla.com";
 
 /** Title ใส่คีย์เวิร์ดหลักครบ: พูลวิลล่าเทพา / ติดทะเล / สงขลา */
 const TITLE =
