@@ -8,11 +8,18 @@
 - **เว็บออนไลน์:** https://puyabeachvilla.com — Cloudflare Pages (static export) auto-deploy จาก `main`
 - **Migration (2026-12-01) เสร็จ:** Vercel → Cloudflare Pages เพราะ Hobby ห้ามใช้เชิงพาณิชย์ · โดเมน `puyabeachvilla.com` (Cloudflare Registrar) · `www` → 301 · GSC verified + sitemap **Success**
 - **เสร็จแล้ว:** Planning ✅ · Design ✅ (Modern Tropical) · Development ✅ · Testing ✅ · Deploy ✅ · Migration ✅
-- **ขั้นถัดไป:** Vercel 301 → ลบโปรเจกต์ Vercel (หลัง 1–2 เดือน) · Bing Webmaster + Analytics · ข้อมูลเช็คอิน/เงื่อนไขมัดจำ · รีวิว Maps เพิ่ม
+- **ขั้นถัดไป:** ลบโปรเจกต์ Vercel (หลัง 1–2 เดือน — ตอนนี้ทำ 301 แล้ว) · Bing Webmaster + Analytics · ข้อมูลเช็คอิน/เงื่อนไขมัดจำ · รีวิว Maps เพิ่ม
 
 ---
 
 ## บันทึกการทำงาน
+
+### [2026-12-01] (37) Vercel → โดเมนใหม่ 301 redirect
+- **`vercel.json`:** catch-all `/(.*)` → `https://puyabeachvilla.com/$1` ด้วย `statusCode: 301` (ไม่ใช้ `permanent: true` เพราะได้ 308)
+- **ผลจริง (curl):** `/` → 301 apex · `/gallery?x=1` → 301 `.../gallery?x=1` (path + query ครบ) · asset ทุก path → 301
+- **http → https** บน vercel.app เป็น 308 ของ Vercel edge ก่อน แล้วต่อด้วย 301 → apex (Google ปฏิบัติเหมือน 301)
+- **Gate:** `verify:hosting source` เพิ่มเทสต์กัน rule หลุด → 7/7
+- **ค้าง:** ลบโปรเจกต์ Vercel หลัง 1–2 เดือน (เมื่อแน่ใจว่าไม่มี traffic/backlink สำคัญชี้มา) · ถ้า property `puya-web-three.vercel.app` ถูก index ให้ทำ Change of Address ใน GSC
 
 ### [2026-12-01] (36) แก้คำผิด + SEO/JSON-LD + UI stepper (ตามรีวิวเจ้าของ)
 - **คำผิด/alt:** `พุลวิลล่า` → `พูลวิลล่า` (2 จุด) · `ยางยางยักษ์` → `ห่วงยางยักษ์` · `วงยางรูปเป็ดคน` → `ห่วงยางรูปเป็ด` (2 จุด) · `แก้วเก็บได้` → `แก้วเก็บความเย็น` · `พลิกวิวบ้านขาว` → `พร้อมวิวบ้านสีขาว`

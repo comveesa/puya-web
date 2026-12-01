@@ -90,7 +90,7 @@
 
 ### Phase 5: Deployment — ✅ เสร็จ
 - Live: https://puyabeachvilla.com (Cloudflare Pages, static export จาก `main` — 2026-12-01)
-- เดิมอยู่บน Vercel (`puya-web-three.vercel.app`) — ย้ายออกเพราะ Hobby plan ห้ามใช้เชิงพาณิชย์; เก็บ Vercel ไว้ทำ 301 redirect ชั่วคราว
+- เดิมอยู่บน Vercel (`puya-web-three.vercel.app`) — ย้ายออกเพราะ Hobby plan ห้ามใช้เชิงพาณิชย์; ตอนนี้ Vercel ยังเก็บไว้ทำ **301 → puyabeachvilla.com** (ผ่าน `vercel.json` — ลบโปรเจกต์ได้หลัง 1–2 เดือน)
 - `www.puyabeachvilla.com` → 301 → apex (Bulk Redirects เพราะ Redirect Rule ไม่ยิงกับ Pages custom domain)
 - ตรวจ invariant: `npm run verify:hosting` (source) / `... dist` (หลัง build) · `scripts/verify-redesign.mjs` (ของเดิม)
 
@@ -105,7 +105,7 @@
 
 ### Phase 6: Maintenance — 🔵 ทำต่อเนื่อง
 - ✅ Custom domain `puyabeachvilla.com` + GSC Domain property verified + ยื่น sitemap สำเร็จ (2026-12-01)
-- เหลือ: Bing Webmaster Tools, Analytics, ข้อมูล check-in/เงื่อนไขมัดจำ, รีวิว Maps เพิ่ม, 301 redirect จาก Vercel → ลบโปรเจกต์ Vercel
+- เหลือ: Bing Webmaster Tools, Analytics, ข้อมูล check-in/เงื่อนไขมัดจำ, รีวิว Maps เพิ่ม, ลบโปรเจกต์ Vercel (หลัง 1–2 เดือน — 301 ทำงานแล้ว)
 
 ---
 
