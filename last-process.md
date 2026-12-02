@@ -18,8 +18,9 @@
 - **`lib/business.ts`:** `FAQ_ITEMS` เพิ่มข้อ "เช็คอินและเช็คเอาท์กี่โมง?" → **เช็คอิน 14:00 น. และเช็คเอาท์ 11:00 น.(ของวันถัดไป)** (ข้อมูลจริง D4 · ถ้อยคำตามเจ้าของ) วางต่อจากข้อราคา
 - **อัตโนมัติ:** FAQ บนหน้าเว็บ + JSON-LD FAQPage map จาก `FAQ_ITEMS` ทั้งคู่ — ไม่ต้องแก้ `app/page.tsx` · LodgingBusiness มี `checkinTime`/`checkoutTime` อยู่แล้ว
 - **Gate:** build ผ่าน (First Load JS 118 kB) · static HTML มีคำถาม+คำตอบ · FAQPage 1 ชุด · `verify:hosting dist` 7/7 · `verify-redesign` 9/9
-- **เกร็ด:** `verify:redesign` ไม่มีใน `package.json` scripts — รัน `node scripts/verify-redesign.mjs` ตรง ๆ
-- **ค้าง:** ยังไม่ push (รอเจ้าของสั่ง) — push แล้ว Cloudflare Pages จะ deploy อัตโนมัติ
+- **เกร็ด:** เพิ่ม `verify:redesign` ใน `package.json` scripts แล้ว (เดิมต้องรัน `node scripts/verify-redesign.mjs` ตรง ๆ)
+- **เจอปัญหา:** Cloudflare Pages build ของ commit `0885b91` ล้มเหลว (check-run failure, ไม่มี annotation) — build local สะอาดผ่าน จึง retrigger ด้วย commit ใหม่
+- **ค้าง:** ยืนยัน live ว่าข้อความใหม่ขึ้นจริง
 
 ### [2026-12-01] (37) Vercel → โดเมนใหม่ 301 redirect
 - **`vercel.json`:** catch-all `/(.*)` → `https://puyabeachvilla.com/$1` ด้วย `statusCode: 301` (ไม่ใช้ `permanent: true` เพราะได้ 308)
