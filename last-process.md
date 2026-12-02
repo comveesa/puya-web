@@ -8,11 +8,18 @@
 - **เว็บออนไลน์:** https://puyabeachvilla.com — Cloudflare Pages (static export) auto-deploy จาก `main`
 - **Migration (2026-12-01) เสร็จ:** Vercel → Cloudflare Pages เพราะ Hobby ห้ามใช้เชิงพาณิชย์ · โดเมน `puyabeachvilla.com` (Cloudflare Registrar) · `www` → 301 · GSC verified + sitemap **Success**
 - **เสร็จแล้ว:** Planning ✅ · Design ✅ (Modern Tropical) · Development ✅ · Testing ✅ · Deploy ✅ · Migration ✅
-- **ขั้นถัดไป:** ลบโปรเจกต์ Vercel (หลัง 1–2 เดือน — ตอนนี้ทำ 301 แล้ว) · Bing Webmaster + Analytics · ข้อมูลเช็คอิน/เงื่อนไขมัดจำ · รีวิว Maps เพิ่ม
+- **ขั้นถัดไป:** ลบโปรเจกต์ Vercel (หลัง 1–2 เดือน — ตอนนี้ทำ 301 แล้ว) · Bing Webmaster + Analytics · เงื่อนไขมัดจำ/การชำระเงิน (เวลาเช็คอิน-เอาท์ใส่ FAQ แล้ว 2026-12-02) · รีวิว Maps เพิ่ม · Phase 2–3 ของ redesign (SVG icons + page restructure)
 
 ---
 
 ## บันทึกการทำงาน
+
+### [2026-12-02] (38) FAQ: เวลาเช็คอิน/เช็คเอาท์
+- **`lib/business.ts`:** `FAQ_ITEMS` เพิ่มข้อ "เช็คอินและเช็คเอาท์กี่โมง?" → **เช็คอิน 14:00 น. / เช็คเอาท์ 11:00 น.** (ข้อมูลจริง D4) วางต่อจากข้อราคา
+- **อัตโนมัติ:** FAQ บนหน้าเว็บ + JSON-LD FAQPage map จาก `FAQ_ITEMS` ทั้งคู่ — ไม่ต้องแก้ `app/page.tsx` · LodgingBusiness มี `checkinTime`/`checkoutTime` อยู่แล้ว
+- **Gate:** build ผ่าน (First Load JS 118 kB) · static HTML มีคำถาม+คำตอบ · FAQPage 1 ชุด · `verify:hosting dist` 7/7 · `verify-redesign` 9/9
+- **เกร็ด:** `verify:redesign` ไม่มีใน `package.json` scripts — รัน `node scripts/verify-redesign.mjs` ตรง ๆ
+- **ค้าง:** ยังไม่ push (รอเจ้าของสั่ง) — push แล้ว Cloudflare Pages จะ deploy อัตโนมัติ
 
 ### [2026-12-01] (37) Vercel → โดเมนใหม่ 301 redirect
 - **`vercel.json`:** catch-all `/(.*)` → `https://puyabeachvilla.com/$1` ด้วย `statusCode: 301` (ไม่ใช้ `permanent: true` เพราะได้ 308)
