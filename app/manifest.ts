@@ -9,7 +9,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: "PUYA Beach Villa พูลวิลล่าเทพา ติดทะเล สงขลา",
     short_name: "PUYA",
     description:
-      "พูลวิลล่าส่วนตัว 2 หลังติดทะเลเทพา สงขลา รับ 12–24 คน สระว่ายน้ำ+สไลเดอร์ จองตรงกับเจ้าของ โทร 092-861-3745",
+      "พูลวิลล่าส่วนตัว 2 หลังติดทะเลเทพา สงขลา รับ 12–24 คน สระว่ายน้ำส่วนตัว สไลเดอร์ คาราโอเกะ โต๊ะพูล ครัวอุปกรณ์ครบ จองตรงกับเจ้าของ โทร 092-861-3745",
     start_url: "/",
     display: "standalone",
     background_color: "#FDFBF7",
