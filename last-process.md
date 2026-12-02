@@ -15,7 +15,7 @@
 ## บันทึกการทำงาน
 
 ### [2026-12-02] (38) FAQ: เวลาเช็คอิน/เช็คเอาท์
-- **`lib/business.ts`:** `FAQ_ITEMS` เพิ่มข้อ "เช็คอินและเช็คเอาท์กี่โมง?" → **เช็คอิน 14:00 น. / เช็คเอาท์ 11:00 น.** (ข้อมูลจริง D4) วางต่อจากข้อราคา
+- **`lib/business.ts`:** `FAQ_ITEMS` เพิ่มข้อ "เช็คอินและเช็คเอาท์กี่โมง?" → **เช็คอิน 14:00 น. และเช็คเอาท์ 11:00 น.(ของวันถัดไป)** (ข้อมูลจริง D4 · ถ้อยคำตามเจ้าของ) วางต่อจากข้อราคา
 - **อัตโนมัติ:** FAQ บนหน้าเว็บ + JSON-LD FAQPage map จาก `FAQ_ITEMS` ทั้งคู่ — ไม่ต้องแก้ `app/page.tsx` · LodgingBusiness มี `checkinTime`/`checkoutTime` อยู่แล้ว
 - **Gate:** build ผ่าน (First Load JS 118 kB) · static HTML มีคำถาม+คำตอบ · FAQPage 1 ชุด · `verify:hosting dist` 7/7 · `verify-redesign` 9/9
 - **เกร็ด:** `verify:redesign` ไม่มีใน `package.json` scripts — รัน `node scripts/verify-redesign.mjs` ตรง ๆ
