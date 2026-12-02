@@ -8,6 +8,7 @@
     "build": "next build",
     "start": "next start",
     "convert": "node scripts/convert-images.mjs",
+    "icons": "node scripts/generate-icons.mjs",
     "verify:hosting": "node scripts/verify-hosting.mjs",
     "verify:redesign": "node scripts/verify-redesign.mjs"
   },
