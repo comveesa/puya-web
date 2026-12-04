@@ -1,0 +1,117 @@
+@import "tailwindcss";
+
+@theme {
+  /* Modern Tropical Minimalist Palette: Warm White · Light Sand · Deep Ocean Blue */
+  --color-warm-white: #fcfbf8;
+  --color-sand: #f4efe6;
+  --color-sand-deep: #ebe3d5;
+  --color-sand-border: #e5dccd;
+  --color-ocean: #0d3b59;
+  --color-ocean-deep: #08283d;
+  --color-ocean-mid: #16567d;
+  --color-ocean-soft: #e9f2f7;
+  --color-ink: #132635;
+  --color-muted: #5a6a75;
+  --color-sun-gold: #c89b54;
+  --color-sun-gold-soft: #f9f2e4;
+  --color-line: #07853e;
+  --color-line-hover: #066f33;
+
+  --font-sans: var(--font-thai), "Noto Sans Thai", system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-playfair), "Playfair Display", Georgia, serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-warm-white);
+    color: var(--color-ink);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    background-color: var(--color-warm-white);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    overflow-x: clip;
+  }
+
+  section[id] {
+    scroll-margin-top: 4.5rem;
+  }
+}
+
+/* Smooth reveal animation with reduced-motion support */
+.has-reveal [data-reveal] {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.has-reveal [data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .has-reveal [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* Horizontal scroll containers on mobile without ugly scrollbars */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Lightbox animations */
+@keyframes lbFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes lbFadeOut {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes lbZoomIn {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.lb-fade {
+  animation: lbFadeIn 0.2s ease-out forwards;
+}
+
+.lb-fade-out {
+  animation: lbFadeOut 0.18s ease-in forwards;
+}
+
+.lb-zoom {
+  animation: lbZoomIn 0.22s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
