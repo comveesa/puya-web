@@ -83,7 +83,12 @@ export const site = {
   mapEmbed:
     "https://maps.google.com/maps?q=PUYA%20Beach%20Villa%20%E0%B8%9E%E0%B8%B9%E0%B8%A2%E0%B9%88%E0%B8%B2%20%E0%B8%9A%E0%B8%B5%E0%B8%8A%20%E0%B8%A7%E0%B8%B4%E0%B8%A5%E0%B8%A5%E0%B9%88%E0%B8%B2&z=15&output=embed",
   url: (process.env.NEXT_PUBLIC_SITE_URL || "https://puyabeachvilla.com").replace(/\/$/, ""),
-  heroImage: "/images/img1928.webp",
+  heroImage: "/images/puya-beach-villa-thepha-pool-villa.webp",
+  seoImages: {
+    square: "/images/puya-beach-villa-thepha-pool-1x1.jpg",
+    landscape4x3: "/images/puya-beach-villa-thepha-pool-4x3.jpg",
+    landscape16x9: "/images/puya-beach-villa-thepha-pool-16x9.jpg",
+  },
   villasCount: 2,
   capacityPerVilla: 12,
   maxCapacityBoth: 24,

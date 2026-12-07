@@ -57,6 +57,36 @@ export const metadata: Metadata = {
   robots: {
     index: true,
     follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
+};
+
+const webPageJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": `${site.url}/#webpage`,
+  url: site.url,
+  name: `${site.tagline} | ${site.name}`,
+  description: site.description,
+  inLanguage: "th-TH",
+  thumbnailUrl: `${site.url}${site.seoImages.square}`,
+  primaryImageOfPage: {
+    "@type": "ImageObject",
+    "@id": `${site.url}/#primaryimage`,
+    url: `${site.url}${site.seoImages.landscape4x3}`,
+    contentUrl: `${site.url}${site.seoImages.landscape4x3}`,
+    width: 1200,
+    height: 900,
+    caption: "พูลวิลล่าเทพา ติดทะเล สงขลา PUYA Beach Villa พร้อมสระว่ายน้ำส่วนตัวและสไลเดอร์",
+  },
+  about: {
+    "@id": `${site.url}/#lodging`,
   },
 };
 
@@ -69,7 +99,10 @@ const lodgingJsonLd = {
   description: site.description,
   url: site.url,
   image: [
-    `${site.url}/images/img1928.webp`,
+    `${site.url}${site.seoImages.square}`,
+    `${site.url}${site.seoImages.landscape4x3}`,
+    `${site.url}${site.seoImages.landscape16x9}`,
+    `${site.url}/images/img0608.webp`,
     `${site.url}/images/img6757.webp`,
     `${site.url}/images/img6708.webp`,
   ],
@@ -129,6 +162,10 @@ export default function RootLayout({
       <body className="min-h-dvh bg-warm-white text-ink antialiased selection:bg-ocean/15 selection:text-ocean">
         {children}
         <MobileStickyBar />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(webPageJsonLd) }}
+        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(lodgingJsonLd) }}

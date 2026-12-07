@@ -8,15 +8,27 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes: MetadataRoute.Sitemap = [
     {
       url: site.url,
-      lastModified: new Date("2026-12-04"),
+      lastModified: new Date("2026-12-07"),
       changeFrequency: "weekly",
       priority: 1,
+      images: [
+        `${site.url}${site.seoImages.landscape4x3}`,
+        `${site.url}${site.seoImages.square}`,
+        `${site.url}${site.seoImages.landscape16x9}`,
+        `${site.url}${site.heroImage}`,
+        `${site.url}/images/img0608.webp`,
+        `${site.url}/images/img1861.webp`,
+        `${site.url}/images/img1225.webp`,
+        `${site.url}/images/img6757.webp`,
+        `${site.url}/images/img6708.webp`,
+      ],
     },
     {
       url: `${site.url}/blog`,
-      lastModified: new Date("2026-12-04"),
+      lastModified: new Date("2026-12-07"),
       changeFrequency: "weekly",
       priority: 0.8,
+      images: [`${site.url}${site.seoImages.landscape16x9}`],
     },
   ];
 
@@ -25,6 +37,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     lastModified: new Date(post.updatedAt),
     changeFrequency: "monthly",
     priority: 0.7,
+    images: [`${site.url}${post.coverImage}`],
   }));
 
   return [...staticRoutes, ...postRoutes];
