@@ -94,6 +94,12 @@ export function HeroSection() {
               <CheckCircle2 className="h-4 w-4 text-sun-gold" />
               จองตรงกับเจ้าของ ไม่มีค่าแอป
             </span>
+            <a
+              href="#gallery"
+              className="inline-flex items-center gap-1 font-semibold text-warm-white underline decoration-sun-gold/70 underline-offset-4 transition hover:text-sun-gold"
+            >
+              ดูภาพบ้านพักทั้งหมด ({site.gallery.length} รูป) →
+            </a>
           </div>
         </div>
       </div>

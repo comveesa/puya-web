@@ -209,19 +209,25 @@ export function BookingPlanner() {
     ].join("\n");
   };
 
-  const handleCopyAndLine = async () => {
+  const handleCopyMessage = () => {
     if (!estimate) return;
     const msg = buildBookingMessage();
-    try {
-      await navigator.clipboard.writeText(msg);
-      setCopyState("ok");
-      if (timerRef.current !== null) window.clearTimeout(timerRef.current);
-      timerRef.current = window.setTimeout(() => setCopyState("idle"), 4000);
-    } catch {
+    if (!navigator.clipboard?.writeText) {
       setCopyState("fail");
       setFallbackText(msg);
+      return;
     }
-    window.open(site.lineUrl, "_blank", "noopener,noreferrer");
+    navigator.clipboard
+      .writeText(msg)
+      .then(() => {
+        setCopyState("ok");
+        if (timerRef.current !== null) window.clearTimeout(timerRef.current);
+        timerRef.current = window.setTimeout(() => setCopyState("idle"), 4000);
+      })
+      .catch(() => {
+        setCopyState("fail");
+        setFallbackText(msg);
+      });
   };
 
   return (
@@ -479,24 +485,55 @@ export function BookingPlanner() {
             </div>
 
             <div className="mt-6 space-y-2.5">
-              <button
-                type="button"
-                onClick={handleCopyAndLine}
-                disabled={!estimate}
-                className="inline-flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-line px-5 text-sm font-bold text-white shadow-md transition enabled:hover:bg-line-hover disabled:cursor-not-allowed disabled:opacity-45"
-              >
-                {copyState === "ok" ? (
-                  <>
-                    <Check className="h-4 w-4" />
-                    คัดลอกแล้ว · เปิด LINE ส่งได้เลย
-                  </>
-                ) : (
-                  <>
-                    <LineIcon className="h-4 w-4" />
-                    คัดลอกข้อความ &amp; เปิด LINE
-                  </>
-                )}
-              </button>
+              {estimate ? (
+                <>
+                  <a
+                    href={site.lineUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={handleCopyMessage}
+                    className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-line px-5 text-sm font-bold text-white shadow-md transition hover:bg-line-hover"
+                  >
+                    {copyState === "ok" ? (
+                      <>
+                        <Check className="h-4 w-4" />
+                        คัดลอกแล้ว · เปิด LINE ส่งได้เลย
+                      </>
+                    ) : (
+                      <>
+                        <LineIcon className="h-4 w-4" />
+                        คัดลอกข้อความ &amp; เปิด LINE
+                      </>
+                    )}
+                  </a>
+                  <button
+                    type="button"
+                    onClick={handleCopyMessage}
+                    className="inline-flex h-10 w-full cursor-pointer items-center justify-center gap-1.5 rounded-full border border-white/20 bg-white/8 px-4 text-xs font-semibold text-warm-white transition hover:bg-white/15"
+                  >
+                    {copyState === "ok" ? (
+                      <>
+                        <Check className="h-3.5 w-3.5 text-sun-gold" />
+                        คัดลอกข้อความแล้ว
+                      </>
+                    ) : (
+                      <>
+                        <Copy className="h-3.5 w-3.5" />
+                        คัดลอกข้อความอย่างเดียว
+                      </>
+                    )}
+                  </button>
+                </>
+              ) : (
+                <button
+                  type="button"
+                  disabled
+                  className="inline-flex h-12 w-full cursor-not-allowed items-center justify-center gap-2 rounded-full bg-line px-5 text-sm font-bold text-white opacity-45 shadow-md"
+                >
+                  <LineIcon className="h-4 w-4" />
+                  คัดลอกข้อความ &amp; เปิด LINE
+                </button>
+              )}
 
               {!estimate && (
                 <a
@@ -535,8 +572,9 @@ export function BookingPlanner() {
                 หรือโทรคุยกับเจ้าของโดยตรง {site.phone}
               </a>
 
-              <p className="text-center text-[11px] text-sand/65">
-                *ราคาเป็นประมาณการเบื้องต้น ยืนยันวันว่างและเงื่อนไขจริงกับเจ้าของในแชท
+              <p className="text-center text-[11px] leading-relaxed text-sand/70">
+                *คืนวันศุกร์–เสาร์ และคืนก่อนวันหยุดนักขัตฤกษ์คิดเรท ฿7,990/หลัง/คืน
+                — ยืนยันวันว่างและยอดจริงกับเจ้าของในแชท
               </p>
             </div>
           </div>

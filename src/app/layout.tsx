@@ -6,7 +6,7 @@ import { MobileStickyBar } from "@/components/MobileStickyBar";
 
 const notoSansThai = Noto_Sans_Thai({
   subsets: ["thai", "latin"],
-  weight: ["300", "400", "500", "600", "700"],
+  weight: ["400", "500", "700"],
   variable: "--font-thai",
   display: "swap",
 });

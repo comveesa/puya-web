@@ -68,7 +68,7 @@ export function LocationReviewsSection() {
             <div className="rounded-3xl border border-sand-border bg-warm-white p-6 sm:p-7">
               <div className="inline-flex items-center gap-1.5 rounded-full bg-sun-gold-soft px-3 py-1 text-xs font-semibold text-ocean">
                 <Star className="h-3.5 w-3.5 fill-sun-gold text-sun-gold" />
-                Verified Guest Reviews
+                รีวิวจริงจากผู้เข้าพัก
               </div>
 
               <h3 className="mt-3 text-xl font-bold text-ink sm:text-2xl">

@@ -50,8 +50,29 @@ export function VillaOverviewSection() {
             </div>
           </div>
 
+          {/* Aerial Twin-Villa Proof Photo (shows both villas side by side ~3m apart) */}
+          <figure className="mt-6 overflow-hidden rounded-2xl border border-sand-border bg-warm-white">
+            <div className="relative aspect-[16/9] w-full overflow-hidden">
+              <Image
+                src={site.identicalGuarantee.aerialImage}
+                alt={site.identicalGuarantee.aerialAlt}
+                fill
+                className="object-cover"
+                sizes="(min-width: 1024px) 1024px, 100vw"
+              />
+              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ocean-deep/85 via-ocean-deep/30 to-transparent px-4 pb-3.5 pt-12 sm:px-5 sm:pb-4">
+                <p className="text-sm font-bold text-warm-white sm:text-base">
+                  ภาพมุมสูงจริง — พูลวิลล่า 1 และ พูลวิลล่า 2 ติดกันห่างประมาณ 3 เมตร
+                </p>
+                <p className="text-[11px] text-sand/90 sm:text-xs">
+                  ขนาด แปลนบ้าน สระว่ายน้ำ 3×6 ม. และสไลเดอร์เหมือนกันทั้ง 2 หลัง
+                </p>
+              </div>
+            </div>
+          </figure>
+
           {/* Side-by-Side Photos of Villa 1 & Villa 2 (No Duplicated Spec Lists!) */}
-          <div className="mt-6 grid grid-cols-2 gap-3 md:gap-5">
+          <div className="mt-3 grid grid-cols-2 gap-3 md:mt-4 md:gap-5">
             {site.villaShowcase.map((villa) => (
               <figure
                 key={villa.id}

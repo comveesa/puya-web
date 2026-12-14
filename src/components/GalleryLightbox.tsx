@@ -23,6 +23,12 @@ const CATEGORIES: CategoryKey[] = [
   "seaview",
 ];
 
+function getThumbUrl(src: string, width: 480 | 960): string {
+  const file = src.split("/").pop() ?? "";
+  const stem = file.replace(/\.[^.]+$/, "");
+  return `/images/thumbs/${stem}-${width}.webp`;
+}
+
 export function GalleryLightbox({ images }: { images: GalleryImage[] }) {
   const [category, setCategory] = useState<CategoryKey>("all");
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
@@ -149,17 +155,18 @@ export function GalleryLightbox({ images }: { images: GalleryImage[] }) {
                         : "h-[125px] md:h-full"
                     }`}
                   >
-                    <Image
-                      src={img.src}
+                    <img
+                      src={getThumbUrl(img.src, isHeroTile ? 960 : 480)}
+                      srcSet={`${getThumbUrl(img.src, 480)} 480w, ${getThumbUrl(img.src, 960)} 960w`}
                       alt={img.alt}
-                      fill
-                      className="object-cover transition duration-500 group-hover:scale-105"
                       sizes={
                         isHeroTile
                           ? "(min-width: 768px) 50vw, 100vw"
                           : "(min-width: 768px) 25vw, 50vw"
                       }
                       loading="lazy"
+                      decoding="async"
+                      className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
                     />
                     {isHeroTile && (
                       <p
