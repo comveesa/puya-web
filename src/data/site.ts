@@ -298,6 +298,21 @@ export const site = {
       category: "interior",
     },
     {
+      src: "/images/puya-living-room-pool-view.webp",
+      alt: "ห้องนั่งเล่นและห้องปาร์ตี้กว้างขวาง โซฟา โต๊ะพูล 7 ฟุต ทีวี มองเห็นสระว่ายน้ำ สไลเดอร์ และวิวทะเลเทพา",
+      category: "interior",
+    },
+    {
+      src: "/images/puya-pool-table-activity.webp",
+      alt: "กิจกรรมเล่นโต๊ะพูล 7 ฟุต ในห้องนั่งเล่นแอร์เย็นสบาย พูลวิลล่าเทพา PUYA Beach Villa",
+      category: "interior",
+    },
+    {
+      src: "/images/puya-karaoke-smart-tv.webp",
+      alt: "มุมร้องคาราโอเกะและสมาร์ท TV 55 นิ้ว พร้อมโซฟาและโต๊ะพูลในห้องปาร์ตี้ พูลวิลล่าเทพา",
+      category: "interior",
+    },
+    {
       src: "/images/img6811.webp",
       alt: "ห้องนอนเตียง 5 ฟุต 2 เตียงติดหน้าต่างบานเลื่อนเปิดสู่สระและสไลเดอร์",
       category: "bedroom",
